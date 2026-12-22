@@ -1,0 +1,1218 @@
+{
+  "style": "anime cel-shaded, transparent PNG",
+  "hero": "hero_harpy_eagle.png",
+  "story_character": "wao_kun.png",
+  "enemies": [
+    {
+      "species": "ハクトウワシ",
+      "file": "enemy_001.png",
+      "source_component_bbox": [
+        407,
+        7,
+        147,
+        160
+      ],
+      "old_species_v10": "ハクトウワシ"
+    },
+    {
+      "species": "ハクトウワシのおやこ",
+      "file": "enemy_002.png",
+      "source_component_bbox": [
+        551,
+        8,
+        216,
+        164
+      ],
+      "old_species_v10": "シロフクロウ"
+    },
+    {
+      "species": "ワシミミズク",
+      "file": "enemy_003.png",
+      "source_component_bbox": [
+        760,
+        13,
+        102,
+        154
+      ],
+      "old_species_v10": "コンゴウインコ"
+    },
+    {
+      "species": "シロフクロウ",
+      "file": "enemy_004.png",
+      "source_component_bbox": [
+        945,
+        17,
+        117,
+        146
+      ],
+      "old_species_v10": "クジャク"
+    },
+    {
+      "species": "オニオオハシ",
+      "file": "enemy_005.png",
+      "source_component_bbox": [
+        1401,
+        18,
+        131,
+        144
+      ],
+      "old_species_v10": "フラミンゴ"
+    },
+    {
+      "species": "メンフクロウ",
+      "file": "enemy_006.png",
+      "source_component_bbox": [
+        867,
+        19,
+        82,
+        146
+      ],
+      "old_species_v10": "マガモ"
+    },
+    {
+      "species": "コンゴウインコ",
+      "file": "enemy_007.png",
+      "source_component_bbox": [
+        1204,
+        10,
+        95,
+        178
+      ],
+      "old_species_v10": "ハクチョウ"
+    },
+    {
+      "species": "ベニコンゴウインコ",
+      "file": "enemy_008.png",
+      "source_component_bbox": [
+        1057,
+        15,
+        141,
+        175
+      ],
+      "old_species_v10": "ドードー"
+    },
+    {
+      "species": "ルリコンゴウインコ",
+      "file": "enemy_009.png",
+      "source_component_bbox": [
+        1290,
+        4,
+        123,
+        210
+      ],
+      "old_species_v10": "カワセミ"
+    },
+    {
+      "species": "オウギワシのヒナ（ストーリー・名前づけ画面で使用。敵には出さない）",
+      "file": "enemy_010.png",
+      "source_component_bbox": [
+        290,
+        58,
+        128,
+        108
+      ],
+      "old_species_v10": "ペンギン"
+    },
+    {
+      "species": "クジャク",
+      "file": "enemy_011.png",
+      "source_component_bbox": [
+        857,
+        170,
+        174,
+        137
+      ],
+      "old_species_v10": "ニワトリ"
+    },
+    {
+      "species": "ツバメ",
+      "file": "enemy_012.png",
+      "source_component_bbox": [
+        1332,
+        173,
+        125,
+        132
+      ],
+      "old_species_v10": "シチメンチョウ"
+    },
+    {
+      "species": "キジ",
+      "file": "enemy_013.png",
+      "source_component_bbox": [
+        1025,
+        178,
+        96,
+        127
+      ],
+      "old_species_v10": "ガチョウ"
+    },
+    {
+      "species": "ヤツガシラ",
+      "file": "enemy_014.png",
+      "source_component_bbox": [
+        317,
+        178,
+        151,
+        128
+      ],
+      "old_species_v10": "カラス"
+    },
+    {
+      "species": "アオサギ",
+      "file": "enemy_015.png",
+      "source_component_bbox": [
+        459,
+        173,
+        114,
+        142
+      ],
+      "old_species_v10": "ハト"
+    },
+    {
+      "species": "タンチョウ",
+      "file": "enemy_016.png",
+      "source_component_bbox": [
+        546,
+        182,
+        119,
+        128
+      ],
+      "old_species_v10": "オオハシ"
+    },
+    {
+      "species": "サイチョウ",
+      "file": "enemy_017.png",
+      "source_component_bbox": [
+        5,
+        179,
+        134,
+        135
+      ],
+      "old_species_v10": "ハヤブサ"
+    },
+    {
+      "species": "ヒバリ",
+      "file": "enemy_018.png",
+      "source_component_bbox": [
+        1222,
+        206,
+        119,
+        81
+      ],
+      "old_species_v10": "ワシミミズク"
+    },
+    {
+      "species": "コウノトリ",
+      "file": "enemy_019.png",
+      "source_component_bbox": [
+        632,
+        182,
+        124,
+        130
+      ],
+      "old_species_v10": "ヒヨコ"
+    },
+    {
+      "species": "アカゲラ",
+      "file": "enemy_020.png",
+      "source_component_bbox": [
+        116,
+        177,
+        146,
+        141
+      ],
+      "old_species_v10": "ダチョウ"
+    },
+    {
+      "species": "カワセミ",
+      "file": "enemy_021.png",
+      "source_component_bbox": [
+        231,
+        189,
+        144,
+        117
+      ],
+      "old_species_v10": "イヌワシ"
+    },
+    {
+      "species": "ウズラ",
+      "file": "enemy_022.png",
+      "source_component_bbox": [
+        1123,
+        191,
+        92,
+        113
+      ],
+      "old_species_v10": "オジロワシ"
+    },
+    {
+      "species": "オオルリ",
+      "file": "enemy_023.png",
+      "source_component_bbox": [
+        1440,
+        195,
+        89,
+        108
+      ],
+      "old_species_v10": "オオワシ"
+    },
+    {
+      "species": "ショウジョウトキ",
+      "file": "enemy_024.png",
+      "source_component_bbox": [
+        727,
+        186,
+        143,
+        133
+      ],
+      "old_species_v10": "クマタカ"
+    },
+    {
+      "species": "ナマケモノ",
+      "file": "enemy_025.png",
+      "source_component_bbox": [
+        1319,
+        310,
+        103,
+        105
+      ],
+      "old_species_v10": "ミサゴ"
+    },
+    {
+      "species": "コマドリ",
+      "file": "enemy_026.png",
+      "source_component_bbox": [
+        92,
+        321,
+        108,
+        94
+      ],
+      "old_species_v10": "コンドル"
+    },
+    {
+      "species": "キセキレイ",
+      "file": "enemy_027.png",
+      "source_component_bbox": [
+        5,
+        316,
+        107,
+        107
+      ],
+      "old_species_v10": "ハゲワシ"
+    },
+    {
+      "species": "メジロ",
+      "file": "enemy_028.png",
+      "source_component_bbox": [
+        285,
+        328,
+        121,
+        87
+      ],
+      "old_species_v10": "チョウゲンボウ"
+    },
+    {
+      "species": "カササギ",
+      "file": "enemy_029.png",
+      "source_component_bbox": [
+        830,
+        321,
+        182,
+        105
+      ],
+      "old_species_v10": "メンフクロウ"
+    },
+    {
+      "species": "ワオキツネザル",
+      "file": "enemy_030.png",
+      "source_component_bbox": [
+        1430,
+        319,
+        96,
+        110
+      ],
+      "old_species_v10": "コノハズク"
+    },
+    {
+      "species": "ハチクイ",
+      "file": "enemy_031.png",
+      "source_component_bbox": [
+        192,
+        322,
+        131,
+        105
+      ],
+      "old_species_v10": "アオバズク"
+    },
+    {
+      "species": "ヒヨドリ",
+      "file": "enemy_032.png",
+      "source_component_bbox": [
+        374,
+        320,
+        118,
+        109
+      ],
+      "old_species_v10": "ヨウム"
+    },
+    {
+      "species": "テナガザル",
+      "file": "enemy_033.png",
+      "source_component_bbox": [
+        1106,
+        316,
+        110,
+        117
+      ],
+      "old_species_v10": "キバタン"
+    },
+    {
+      "species": "スズメ",
+      "file": "enemy_034.png",
+      "source_component_bbox": [
+        475,
+        327,
+        100,
+        97
+      ],
+      "old_species_v10": "ルリコンゴウインコ"
+    },
+    {
+      "species": "ニホンザル",
+      "file": "enemy_035.png",
+      "source_component_bbox": [
+        999,
+        315,
+        103,
+        121
+      ],
+      "old_species_v10": "アカゲラ"
+    },
+    {
+      "species": "キジバト",
+      "file": "enemy_036.png",
+      "source_component_bbox": [
+        548,
+        320,
+        116,
+        114
+      ],
+      "old_species_v10": "アオサギ"
+    },
+    {
+      "species": "カラス",
+      "file": "enemy_037.png",
+      "source_component_bbox": [
+        640,
+        322,
+        127,
+        114
+      ],
+      "old_species_v10": "ツバメ"
+    },
+    {
+      "species": "アオカケス",
+      "file": "enemy_038.png",
+      "source_component_bbox": [
+        739,
+        324,
+        114,
+        116
+      ],
+      "old_species_v10": "スズメ"
+    },
+    {
+      "species": "オマキザル",
+      "file": "enemy_039.png",
+      "source_component_bbox": [
+        1219,
+        328,
+        98,
+        108
+      ],
+      "old_species_v10": "メジロ"
+    },
+    {
+      "species": "シカ",
+      "file": "enemy_040.png",
+      "source_component_bbox": [
+        1329,
+        414,
+        104,
+        134
+      ],
+      "old_species_v10": "ウグイス"
+    },
+    {
+      "species": "ワオキツネザル（子ども）",
+      "file": "enemy_041.png",
+      "source_component_bbox": [
+        8,
+        429,
+        102,
+        113
+      ],
+      "old_species_v10": "ヒバリ"
+    },
+    {
+      "species": "ウサギ",
+      "file": "enemy_042.png",
+      "source_component_bbox": [
+        416,
+        425,
+        78,
+        121
+      ],
+      "old_species_v10": "シジュウカラ"
+    },
+    {
+      "species": "モモンガ",
+      "file": "enemy_043.png",
+      "source_component_bbox": [
+        199,
+        429,
+        144,
+        116
+      ],
+      "old_species_v10": "モズ"
+    },
+    {
+      "species": "カワウソ",
+      "file": "enemy_044.png",
+      "source_component_bbox": [
+        99,
+        444,
+        94,
+        91
+      ],
+      "old_species_v10": "キジ"
+    },
+    {
+      "species": "リス",
+      "file": "enemy_045.png",
+      "source_component_bbox": [
+        316,
+        437,
+        98,
+        105
+      ],
+      "old_species_v10": "ライチョウ"
+    },
+    {
+      "species": "マーモット",
+      "file": "enemy_046.png",
+      "source_component_bbox": [
+        499,
+        447,
+        113,
+        88
+      ],
+      "old_species_v10": "ペリカン"
+    },
+    {
+      "species": "カピバラ",
+      "file": "enemy_047.png",
+      "source_component_bbox": [
+        734,
+        437,
+        110,
+        108
+      ],
+      "old_species_v10": "アホウドリ"
+    },
+    {
+      "species": "キツネ",
+      "file": "enemy_048.png",
+      "source_component_bbox": [
+        1054,
+        440,
+        95,
+        110
+      ],
+      "old_species_v10": "ウミウ"
+    },
+    {
+      "species": "アイベックス",
+      "file": "enemy_049.png",
+      "source_component_bbox": [
+        1435,
+        439,
+        84,
+        114
+      ],
+      "old_species_v10": "タンチョウ"
+    },
+    {
+      "species": "タヌキ",
+      "file": "enemy_050.png",
+      "source_component_bbox": [
+        850,
+        447,
+        109,
+        99
+      ],
+      "old_species_v10": "ヘビクイワシ"
+    },
+    {
+      "species": "ビーバー",
+      "file": "enemy_051.png",
+      "source_component_bbox": [
+        609,
+        450,
+        120,
+        98
+      ],
+      "old_species_v10": "ハシビロコウ"
+    },
+    {
+      "species": "オオカミ",
+      "file": "enemy_052.png",
+      "source_component_bbox": [
+        1137,
+        443,
+        100,
+        115
+      ],
+      "old_species_v10": "エミュー"
+    },
+    {
+      "species": "アナグマ",
+      "file": "enemy_053.png",
+      "source_component_bbox": [
+        962,
+        458,
+        87,
+        86
+      ],
+      "old_species_v10": "キーウィ"
+    },
+    {
+      "species": "イノシシ",
+      "file": "enemy_054.png",
+      "source_component_bbox": [
+        1230,
+        455,
+        128,
+        97
+      ],
+      "old_species_v10": "カツオドリ"
+    },
+    {
+      "species": "ヒグマ",
+      "file": "enemy_055.png",
+      "source_component_bbox": [
+        200,
+        539,
+        126,
+        126
+      ],
+      "old_species_v10": "レンカク"
+    },
+    {
+      "species": "ホワイトタイガー",
+      "file": "enemy_056.png",
+      "source_component_bbox": [
+        729,
+        549,
+        134,
+        111
+      ],
+      "old_species_v10": "ツノメドリ"
+    },
+    {
+      "species": "トラ",
+      "file": "enemy_057.png",
+      "source_component_bbox": [
+        580,
+        553,
+        161,
+        104
+      ],
+      "old_species_v10": "カモメ"
+    },
+    {
+      "species": "ライオン",
+      "file": "enemy_058.png",
+      "source_component_bbox": [
+        866,
+        546,
+        122,
+        120
+      ],
+      "old_species_v10": "ウミネコ"
+    },
+    {
+      "species": "バイソン",
+      "file": "enemy_059.png",
+      "source_component_bbox": [
+        79,
+        552,
+        128,
+        111
+      ],
+      "old_species_v10": "ヤマセミ"
+    },
+    {
+      "species": "シロイワヤギ",
+      "file": "enemy_060.png",
+      "source_component_bbox": [
+        3,
+        548,
+        84,
+        120
+      ],
+      "old_species_v10": "ルリビタキ"
+    },
+    {
+      "species": "ゾウ",
+      "file": "enemy_061.png",
+      "source_component_bbox": [
+        1262,
+        551,
+        144,
+        115
+      ],
+      "old_species_v10": "オナガ"
+    },
+    {
+      "species": "クロヒョウ",
+      "file": "enemy_062.png",
+      "source_component_bbox": [
+        318,
+        553,
+        272,
+        113
+      ],
+      "old_species_v10": "ハシブトガラス"
+    },
+    {
+      "species": "サイ",
+      "file": "enemy_063.png",
+      "source_component_bbox": [
+        1408,
+        555,
+        120,
+        109
+      ],
+      "old_species_v10": "ヒヨドリ"
+    },
+    {
+      "species": "ユキヒョウ",
+      "file": "enemy_064.png",
+      "source_component_bbox": [
+        985,
+        557,
+        127,
+        107
+      ],
+      "old_species_v10": "オオルリ"
+    },
+    {
+      "species": "ジャガー",
+      "file": "enemy_065.png",
+      "source_component_bbox": [
+        1091,
+        558,
+        181,
+        106
+      ],
+      "old_species_v10": "コウノトリ"
+    },
+    {
+      "species": "キリン",
+      "file": "enemy_066.png",
+      "source_component_bbox": [
+        569,
+        650,
+        76,
+        128
+      ],
+      "old_species_v10": "クロツラヘラサギ"
+    },
+    {
+      "species": "オオアリクイ",
+      "file": "enemy_067.png",
+      "source_component_bbox": [
+        1205,
+        671,
+        154,
+        94
+      ],
+      "old_species_v10": "カンムリヅル"
+    },
+    {
+      "species": "オカピ",
+      "file": "enemy_068.png",
+      "source_component_bbox": [
+        373,
+        666,
+        132,
+        105
+      ],
+      "old_species_v10": "キンケイ"
+    },
+    {
+      "species": "スイギュウ",
+      "file": "enemy_069.png",
+      "source_component_bbox": [
+        148,
+        671,
+        95,
+        98
+      ],
+      "old_species_v10": "ホウオウチョウ"
+    },
+    {
+      "species": "カバ",
+      "file": "enemy_070.png",
+      "source_component_bbox": [
+        237,
+        670,
+        136,
+        101
+      ],
+      "old_species_v10": "サル"
+    },
+    {
+      "species": "ブチハイエナ",
+      "file": "enemy_071.png",
+      "source_component_bbox": [
+        1362,
+        674,
+        169,
+        96
+      ],
+      "old_species_v10": "ナマケモノ"
+    },
+    {
+      "species": "マレーバク",
+      "file": "enemy_072.png",
+      "source_component_bbox": [
+        5,
+        675,
+        141,
+        95
+      ],
+      "old_species_v10": "キツネ"
+    },
+    {
+      "species": "シマウマ",
+      "file": "enemy_073.png",
+      "source_component_bbox": [
+        484,
+        669,
+        92,
+        108
+      ],
+      "old_species_v10": "オオカミ"
+    },
+    {
+      "species": "ラクダ",
+      "file": "enemy_074.png",
+      "source_component_bbox": [
+        638,
+        666,
+        157,
+        116
+      ],
+      "old_species_v10": "クマ"
+    },
+    {
+      "species": "ヤマアラシ",
+      "file": "enemy_075.png",
+      "source_component_bbox": [
+        860,
+        681,
+        144,
+        89
+      ],
+      "old_species_v10": "パンダ"
+    },
+    {
+      "species": "センザンコウ",
+      "file": "enemy_076.png",
+      "source_component_bbox": [
+        1104,
+        689,
+        99,
+        74
+      ],
+      "old_species_v10": "ライオン"
+    },
+    {
+      "species": "アルマジロ",
+      "file": "enemy_077.png",
+      "source_component_bbox": [
+        1009,
+        687,
+        90,
+        79
+      ],
+      "old_species_v10": "トラ"
+    },
+    {
+      "species": "アルパカ",
+      "file": "enemy_078.png",
+      "source_component_bbox": [
+        765,
+        678,
+        94,
+        99
+      ],
+      "old_species_v10": "ゾウ"
+    },
+    {
+      "species": "ワニ",
+      "file": "enemy_079.png",
+      "source_component_bbox": [
+        1277,
+        773,
+        135,
+        73
+      ],
+      "old_species_v10": "キリン"
+    },
+    {
+      "species": "クロコダイル",
+      "file": "enemy_080.png",
+      "source_component_bbox": [
+        1408,
+        777,
+        118,
+        69
+      ],
+      "old_species_v10": "シマウマ"
+    },
+    {
+      "species": "クズリ",
+      "file": "enemy_081.png",
+      "source_component_bbox": [
+        112,
+        776,
+        101,
+        73
+      ],
+      "old_species_v10": "カバ"
+    },
+    {
+      "species": "ニシキヘビ",
+      "file": "enemy_082.png",
+      "source_component_bbox": [
+        848,
+        783,
+        142,
+        59
+      ],
+      "old_species_v10": "サイ"
+    },
+    {
+      "species": "ボア",
+      "file": "enemy_083.png",
+      "source_component_bbox": [
+        1045,
+        781,
+        108,
+        63
+      ],
+      "old_species_v10": "イノシシ"
+    },
+    {
+      "species": "ジャコウネコ",
+      "file": "enemy_084.png",
+      "source_component_bbox": [
+        218,
+        774,
+        151,
+        78
+      ],
+      "old_species_v10": "シカ"
+    },
+    {
+      "species": "フェネック",
+      "file": "enemy_085.png",
+      "source_component_bbox": [
+        372,
+        776,
+        90,
+        77
+      ],
+      "old_species_v10": "リス"
+    },
+    {
+      "species": "マングローブヘビ",
+      "file": "enemy_086.png",
+      "source_component_bbox": [
+        1154,
+        778,
+        116,
+        73
+      ],
+      "old_species_v10": "ハリネズミ"
+    },
+    {
+      "species": "ミドリニシキヘビ",
+      "file": "enemy_087.png",
+      "source_component_bbox": [
+        749,
+        787,
+        100,
+        56
+      ],
+      "old_species_v10": "コウモリ"
+    },
+    {
+      "species": "オオコウモリ",
+      "file": "enemy_088.png",
+      "source_component_bbox": [
+        468,
+        779,
+        128,
+        73
+      ],
+      "old_species_v10": "コアラ"
+    },
+    {
+      "species": "コブラ",
+      "file": "enemy_089.png",
+      "source_component_bbox": [
+        978,
+        773,
+        82,
+        85
+      ],
+      "old_species_v10": "カンガルー"
+    },
+    {
+      "species": "コウモリ",
+      "file": "enemy_090.png",
+      "source_component_bbox": [
+        604,
+        783,
+        157,
+        66
+      ],
+      "old_species_v10": "ヘビ"
+    },
+    {
+      "species": "ハイエナ",
+      "file": "enemy_091.png",
+      "source_component_bbox": [
+        3,
+        785,
+        111,
+        69
+      ],
+      "old_species_v10": "ワニ"
+    },
+    {
+      "species": "リクガメ",
+      "file": "enemy_092.png",
+      "source_component_bbox": [
+        754,
+        853,
+        108,
+        72
+      ],
+      "old_species_v10": "トカゲ"
+    },
+    {
+      "species": "ウミガメ",
+      "file": "enemy_093.png",
+      "source_component_bbox": [
+        868,
+        854,
+        95,
+        70
+      ],
+      "old_species_v10": "カメ"
+    },
+    {
+      "species": "カエル",
+      "file": "enemy_094.png",
+      "source_component_bbox": [
+        971,
+        860,
+        75,
+        62
+      ],
+      "old_species_v10": "カエル"
+    },
+    {
+      "species": "マルハナバチ",
+      "file": "enemy_095.png",
+      "source_component_bbox": [
+        1339,
+        859,
+        68,
+        65
+      ],
+      "old_species_v10": "恐竜"
+    },
+    {
+      "species": "ヤドクガエル",
+      "file": "enemy_096.png",
+      "source_component_bbox": [
+        1054,
+        860,
+        100,
+        64
+      ],
+      "old_species_v10": "ドラゴン"
+    },
+    {
+      "species": "アカメアマガエル",
+      "file": "enemy_097.png",
+      "source_component_bbox": [
+        1159,
+        858,
+        94,
+        68
+      ],
+      "old_species_v10": "チョウ"
+    },
+    {
+      "species": "イグアナ",
+      "file": "enemy_098.png",
+      "source_component_bbox": [
+        126,
+        858,
+        113,
+        69
+      ],
+      "old_species_v10": "ミツバチ"
+    },
+    {
+      "species": "ツノトカゲ",
+      "file": "enemy_099.png",
+      "source_component_bbox": [
+        518,
+        858,
+        113,
+        69
+      ],
+      "old_species_v10": "テントウムシ"
+    },
+    {
+      "species": "コモドオオトカゲ",
+      "file": "enemy_100.png",
+      "source_component_bbox": [
+        1,
+        857,
+        138,
+        72
+      ],
+      "old_species_v10": "カブトムシ"
+    },
+    {
+      "species": "サンショウウオ",
+      "file": "enemy_101.png",
+      "source_component_bbox": [
+        414,
+        859,
+        112,
+        69
+      ],
+      "old_species_v10": "ゴキブリ"
+    },
+    {
+      "species": "エリマキトカゲ",
+      "file": "enemy_102.png",
+      "source_component_bbox": [
+        640,
+        849,
+        110,
+        90
+      ],
+      "old_species_v10": "キリギリス"
+    },
+    {
+      "species": "カメレオン",
+      "file": "enemy_103.png",
+      "source_component_bbox": [
+        234,
+        859,
+        108,
+        71
+      ],
+      "old_species_v10": "カ"
+    },
+    {
+      "species": "ヒキガエル",
+      "file": "enemy_104.png",
+      "source_component_bbox": [
+        1250,
+        868,
+        89,
+        53
+      ],
+      "old_species_v10": "ハエ"
+    },
+    {
+      "species": "ヤモリ",
+      "file": "enemy_105.png",
+      "source_component_bbox": [
+        329,
+        863,
+        96,
+        68
+      ],
+      "old_species_v10": "クモ"
+    },
+    {
+      "species": "タランチュラ",
+      "file": "enemy_106.png",
+      "source_component_bbox": [
+        1419,
+        865,
+        115,
+        68
+      ],
+      "old_species_v10": "サソリ"
+    },
+    {
+      "species": "カブトムシ",
+      "file": "enemy_107.png",
+      "source_component_bbox": [
+        775,
+        915,
+        97,
+        65
+      ],
+      "old_species_v10": "アリ"
+    },
+    {
+      "species": "セミ",
+      "file": "enemy_108.png",
+      "source_component_bbox": [
+        1176,
+        929,
+        60,
+        41
+      ],
+      "old_species_v10": "イモムシ"
+    },
+    {
+      "species": "カマキリ",
+      "file": "enemy_109.png",
+      "source_component_bbox": [
+        665,
+        931,
+        104,
+        41
+      ],
+      "old_species_v10": "ミミズ"
+    },
+    {
+      "species": "バッタ",
+      "file": "enemy_110.png",
+      "source_component_bbox": [
+        556,
+        932,
+        94,
+        40
+      ],
+      "old_species_v10": "トンボ"
+    }
+  ],
+  "note": "v11.0: species を画像の実際の動物名に修正（v10までの名前は old_species_v10 に保存。ほぼ全て画像とずれていた）。enemy_010 はオウギワシのヒナ。"
+}
