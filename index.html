@@ -396,6 +396,10 @@ html,body{height:100%;min-height:0;overflow:hidden}
 .tchips{position:absolute;left:1.2%;top:2%;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .sndhint{position:absolute;left:50%;top:1.5%;transform:translateX(-50%);background:#0009;color:#fff;font-weight:900;font-size:.85rem;line-height:1.9;padding:2px 14px;border-radius:999px;pointer-events:none;animation:sndh 1.6s ease-in-out infinite}
 @keyframes sndh{50%{opacity:.55}}
+.undwait{display:inline-flex;align-items:center;gap:6px;font-weight:900;color:#7a5520;background:#fff3cf;border:2px dashed #d1a65a;border-radius:16px;padding:8px 16px;line-height:1.9}
+.undwait b{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:#e8a23a;color:#fff;font-size:1.1rem}
+.undpop{animation:undpop .35s ease-out}
+@keyframes undpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 .tver{position:absolute;right:1%;bottom:1%;font-size:.72rem;color:#fff;opacity:.85;text-shadow:0 1px 3px #000}
 @media (prefers-reduced-motion:reduce){#bStart{animation:none}}
 /* ストーリー・名前・エンディング */
@@ -505,7 +509,7 @@ html,body{height:100%;min-height:0;overflow:hidden}
    core：問題生成・データ（DOMに依存しない）
    ルビは {漢字|かんじ} の形で書き、R() で <ruby> に変換する
    ========================================================= */
-const VER='v14.6',VDATE='2026-12-22';
+const VER='v14.8',VDATE='2026-12-22';
 const rnd=n=>Math.floor(Math.random()*n),ri=(a,b)=>a+rnd(b-a+1),pick=a=>a[rnd(a.length)],chance=p=>Math.random()<p;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1079,22 +1083,22 @@ G.w_shiki=T=>{const k=rnd(3);let text,ans,others,ex;
 /* =========================================================
    エリア・敵データ
    ========================================================= */
-const ENEMY_NAMES={1:'ハクトウワシ',2:'ハクトウワシのおやこ',3:'ワシミミズク',4:'シロフクロウ',5:'オニオオハシ',6:'メンフクロウ',7:'コンゴウインコ',8:'ベニコンゴウインコ',9:'ルリコンゴウインコ',11:'クジャク',12:'ツバメ',13:'キジ',14:'ヤツガシラ',15:'アオサギ',16:'タンチョウ',17:'サイチョウ',18:'ヒバリ',19:'コウノトリ',20:'アカゲラ',21:'カワセミ',22:'ウズラ',23:'オオルリ',24:'ショウジョウトキ',25:'ナマケモノ',26:'コマドリ',27:'キセキレイ',28:'メジロ',29:'カササギ',30:'ワオキツネザル',31:'ハチクイ',32:'ヒヨドリ',33:'テナガザル',34:'スズメ',35:'ニホンザル',36:'キジバト',37:'カラス',38:'アオカケス',39:'オマキザル',40:'シカ',41:'ワオキツネザル（{子|こ}ども）',42:'ウサギ',43:'モモンガ',44:'カワウソ',45:'リス',46:'マーモット',47:'カピバラ',48:'キツネ',49:'アイベックス',50:'タヌキ',51:'ビーバー',52:'オオカミ',53:'アナグマ',54:'イノシシ',55:'ヒグマ',56:'ホワイトタイガー',57:'トラ',58:'ライオン',59:'バイソン',60:'シロイワヤギ',61:'ゾウ',62:'クロヒョウ',63:'サイ',64:'ユキヒョウ',65:'ジャガー',66:'キリン',67:'オオアリクイ',68:'オカピ',69:'スイギュウ',70:'カバ',71:'ブチハイエナ',72:'マレーバク',73:'シマウマ',74:'ラクダ',75:'ヤマアラシ',76:'センザンコウ',77:'アルマジロ',78:'アルパカ',79:'ワニ',80:'クロコダイル',81:'クズリ',82:'ニシキヘビ',83:'ボア',84:'ジャコウネコ',85:'フェネック',86:'マングローブヘビ',87:'ミドリニシキヘビ',88:'オオコウモリ',89:'コブラ',90:'コウモリ',91:'ハイエナ',92:'リクガメ',93:'ウミガメ',94:'カエル',95:'マルハナバチ',96:'ヤドクガエル',97:'アカメアマガエル',98:'イグアナ',99:'ツノトカゲ',100:'コモドオオトカゲ',101:'サンショウウオ',102:'エリマキトカゲ',103:'カメレオン',104:'ヒキガエル',105:'ヤモリ',106:'タランチュラ',107:'カブトムシ',108:'セミ',109:'カマキリ',110:'バッタ'};
+const ENEMY_NAMES={1:'ハクトウワシ',2:'ハクトウワシのおやこ',3:'ワシミミズク',4:'シロフクロウ',5:'オニオオハシ',6:'メンフクロウ',7:'コンゴウインコ',8:'ベニコンゴウインコ',9:'ルリコンゴウインコ',11:'クジャク',12:'ツバメ',13:'キジ',14:'ヤツガシラ',15:'アオサギ',16:'タンチョウ',17:'サイチョウ',18:'ヒバリ',19:'コウノトリ',20:'アカゲラ',21:'カワセミ',22:'ウズラ',23:'オオルリ',24:'ショウジョウトキ',25:'ナマケモノ',26:'コマドリ',27:'キセキレイ',28:'メジロ',29:'カササギ',30:'ワオキツネザル',31:'ハチクイ',32:'ヒヨドリ',33:'テナガザル',34:'スズメ',35:'ニホンザル',36:'キジバト',37:'カラス',38:'アオカケス',39:'オマキザル',40:'シカ',41:'ワオキツネザル（{子|こ}ども）',42:'ウサギ',43:'モモンガ',44:'カワウソ',45:'リス',46:'マーモット',47:'カピバラ',48:'キツネ',49:'アイベックス',50:'タヌキ',51:'ビーバー',52:'オオカミ',53:'アナグマ',54:'イノシシ',55:'ヒグマ',56:'ホワイトタイガー',57:'トラ',58:'ライオン',59:'バイソン',60:'シロイワヤギ',61:'ゾウ',62:'クロヒョウ',63:'サイ',64:'ユキヒョウ',65:'ジャガー',66:'キリン',67:'オオアリクイ',68:'オカピ',69:'スイギュウ',70:'カバ',71:'ブチハイエナ',72:'マレーバク',73:'シマウマ',74:'ラクダ',75:'ヤマアラシ',76:'センザンコウ',77:'アルマジロ',78:'アルパカ',79:'ワニ',80:'クロコダイル',81:'クズリ',82:'ニシキヘビ',83:'ボア',84:'ジャコウネコ',85:'フェネック',86:'マングローブヘビ',87:'ミドリニシキヘビ',88:'オオコウモリ',89:'コブラ',90:'コウモリ',91:'ハイエナ',92:'リクガメ',93:'ウミガメ',94:'カエル',95:'マルハナバチ',96:'ヤドクガエル',97:'アカメアマガエル',98:'イグアナ',99:'ツノトカゲ',100:'コモドオオトカゲ',101:'サンショウウオ',102:'エリマキトカゲ',103:'カメレオン',104:'ヒキガエル',105:'ヤモリ',106:'タランチュラ',107:'カブトムシ',108:'セミ',109:'カマキリ',110:'バッタ',111:'クロウミツバメ',112:'モモイロペリカン',113:'クマタカ',114:'エゾセンニュウ',115:'ハヤブサ',116:'ドングリキツツキ'};
 /* 元画像が右向きのもの（敵は左向きに見せたいので反転）。ほかはすべて左向き */
 const FLIP_FOE=new Set([96]);
 const AREAS=[
  {name:'はじまりの{森|もり}',topic:'{数|かず}のしくみ',icon:'🌳',bg:['#7cc46a','#2f7a45'],deco:'🌳🌿🌳🌿',x:18,y:88,
-  pool:[34,28,18,12,36,26,27,22,45,42,37],boss:3,skills:[['n_blocks',1],['n_place',1],['n_compose',1],['n_tens',2],['n_line',2],['n_compare',2],['n_near',3],['n_word',1]]},
+  pool:[34,28,18,12,36,26,27,22,45,42,37,114],boss:3,skills:[['n_blocks',1],['n_place',1],['n_compose',1],['n_tens',2],['n_line',2],['n_compare',2],['n_near',3],['n_word',1]]},
  {name:'ツタの{小道|こみち}',topic:'たし{算|ざん}',icon:'🌿',bg:['#8fd07a','#2f6b3a'],deco:'🌿🍃🌿🍃',x:50,y:82,
   pool:[20,23,29,32,38,43,50,53,46,14],boss:52,skills:[['add_basic',1],['add_tens',1],['add_carry',2],['add_over',2],['add_3d',3],['add_kufu',3],['add_word',1]]},
  {name:'せせらぎの{川|かわ}',topic:'ひき{算|ざん}',icon:'🌊',bg:['#8fd6e8','#2b6f6a'],deco:'🪨🌾🪨🌾',x:82,y:76,
-  pool:[21,15,44,51,47,94,104,101,31,19],boss:79,skills:[['sub_basic',1],['sub_tens',1],['sub_borrow',2],['sub_100',2],['sub_check',3],['sub_3d',3],['sub_word',1]]},
+  pool:[21,15,44,51,47,94,104,101,31,19,112],boss:79,skills:[['sub_basic',1],['sub_tens',1],['sub_borrow',2],['sub_100',2],['sub_check',3],['sub_3d',3],['sub_word',1]]},
  {name:'{九九|くく}の{大樹|たいじゅ}',topic:'かけ{算|ざん}（{九九|くく}）',icon:'🌲',bg:['#a7d98a','#3a6b2a'],deco:'🌲🌳🌲🌳',x:70,y:62,
-  pool:[30,41,33,35,39,25,88,90,108,109,110,17],boss:55,skills:[['k_25',1],['k_plate',1],['k_34',2],['k_swap',2],['k_step',2],['k_67',3],['k_89',3],['k_miss',3],['k_word',1]]},
+  pool:[30,41,33,35,39,25,88,90,108,109,110,17,116],boss:55,skills:[['k_25',1],['k_plate',1],['k_34',2],['k_swap',2],['k_step',2],['k_67',3],['k_89',3],['k_miss',3],['k_word',1]]},
  {name:'ものさし{谷|だに}',topic:'{長|なが}さ',icon:'📏',bg:['#e8cf8f','#8a6a3a'],deco:'🪨🌵🪨🌵',x:34,y:58,
-  pool:[82,83,86,87,89,66,72,68,84],boss:100,skills:[['l_ruler',1],['l_unit',1],['l_conv',1],['l_calc',2],['l_word',1]]},
+  pool:[82,83,86,87,89,66,72,68,84,115],boss:100,skills:[['l_ruler',1],['l_unit',1],['l_conv',1],['l_calc',2],['l_word',1]]},
  {name:'にじの{滝|たき}',topic:'かさ',icon:'💧',bg:['#a6e3f5','#2f7a8a'],deco:'💧🌿💧🌿',x:12,y:46,
-  pool:[93,92,96,97,16,24,13,11,80],boss:70,skills:[['v_pic',1],['v_unit',1],['v_conv',1],['v_cmp',2],['v_calc',2],['v_word',1]]},
+  pool:[93,92,96,97,16,24,13,11,80,111],boss:70,skills:[['v_pic',1],['v_unit',1],['v_conv',1],['v_cmp',2],['v_calc',2],['v_word',1]]},
  {name:'{時計|とけい}の{遺跡|いせき}',topic:'{時刻|じこく}と{時間|じかん}',icon:'⏰',bg:['#d9c79a','#6a5a3a'],deco:'🏛️🗿🏛️🗿',x:40,y:38,
   pool:[4,6,71,91,81,48,85,105,106,107],boss:64,skills:[['t_read',1],['t_conv',1],['t_after',2],['t_dur',2],['t_ampm',2],['t_word',1]]},
  {name:'かたちの{神殿|しんでん}',topic:'{三角形|さんかくけい}・{四角形|しかくけい}・はこの{形|かたち}',icon:'🔺',bg:['#e2b98a','#7a4a2a'],deco:'🔺🟧🔺🟧',x:74,y:34,
@@ -1104,7 +1108,7 @@ const AREAS=[
  {name:'どうぶつ{広場|ひろば}',topic:'{表|ひょう}とグラフ',icon:'📊',bg:['#c7e6a0','#5a7a2a'],deco:'🌾🌴🌾🌴',x:52,y:16,
   pool:[73,59,69,56,57],boss:58,skills:[['g_most',1],['g_read',1],['g_diff',2],['g_total',3],['g_word',1]]},
  {name:'{王者|おうじゃ}の{山|やま}',topic:'{文章題|ぶんしょうだい}と まとめ',icon:'👑',bg:['#ffcf8a','#7a3a2a'],deco:'⛰️🌋⛰️🌋',x:18,y:12,final:true,
-  pool:[1,2,62],boss:65,skills:[['w_add',1],['w_sub',1],['w_diff',2],['w_mul',2],['w_mix',2],['w_rev',3],['w_times',3],['w_shiki',1],['w_two',2],['w_more',2]]}
+  pool:[1,2,62,113],boss:65,skills:[['w_add',1],['w_sub',1],['w_diff',2],['w_mul',2],['w_mix',2],['w_rev',3],['w_times',3],['w_shiki',1],['w_two',2],['w_more',2]]}
 ];
 const SKILL_AREA={};AREAS.forEach((a,i)=>a.skills.forEach(([s])=>SKILL_AREA[s]=i));
 G.w_mix=T=>{const ai=rnd(10),A=AREAS[ai],c=A.skills.filter(s=>s[1]<=Math.max(2,T)),s=pick(c)[0];const q=G[s](Math.max(2,T));q.skill=s;q.mixArea=ai;return q};
@@ -1801,8 +1805,11 @@ function showExplain(q){
     <div class="answerbox">${isH?ansLabel:R(ansLabel)}</div>
     <p>${R(q.ex||'')}</p>${q.exVis?`<div class="center">${q.exVis}</div>`:''}
     <div class="row" style="justify-content:space-between;margin-top:8px"><span style="font-size:.9rem;color:#6a5a3a">${R('この {問題|もんだい}は あとで もう{一度|いちど} でるよ')}</span>
-    <button class="btn main" id="bUnd">${R(B.hp>0?'わかった！ ▶':'つぎへ ▶')}</button></div>`);
-  $('#bUnd').onclick=()=>{SE.tap();closeOverlay();if(B.hp<=0)gameOver();else nextQ()};
+    <span class="undwait" id="undWait">${R('📖 よく よんでね…')} <b id="undN">5</b></span>
+    <button class="btn main" id="bUnd" style="display:none">${R(B.hp>0?'わかった！ ▶':'つぎへ ▶')}</button></div>`);
+  /* v14.7 解説は 5秒 たたないと「つぎへ」が出ない（読まずに進むのを防ぐ） */
+  let ready=false,n=5;const btn=$('#bUnd'),tm=setInterval(()=>{if(!document.body.contains(btn)){clearInterval(tm);return}if($('#pRes'))return;n--;const nn=$('#undN');if(nn)nn.textContent=n;if(n<=0){clearInterval(tm);ready=true;const w=$('#undWait');if(w)w.remove();btn.style.display='';btn.classList.add('undpop');SE.pick()}},1000);
+  btn.onclick=()=>{if(!ready)return;SE.tap();closeOverlay();if(B.hp<=0)gameOver();else nextQ()};
 }
 function defeat(){
   const foe=$('#foe'),id=B.foe,first=!P.dex[id];
