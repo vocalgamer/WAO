@@ -404,6 +404,16 @@ html,body{height:100%;min-height:0;overflow:hidden}
 .story-grid .sb{height:100%;max-height:none}
 .story-text{font-size:1.28rem;line-height:2.15;min-height:0;margin:10px 4px}
 .story-grid .scene{height:100%;width:440px}
+/* v14.6 ストーリー・エンディングは まん中の小さめウィンドウ（絵と「つぎへ」を近くに） */
+#app>.swin-bg{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.swin-bg:before{content:"";position:absolute;inset:-30px;background:url(title.jpg) center/cover;filter:blur(14px) brightness(.5)}
+#app .story-grid.swin{position:relative;height:auto;max-height:92%;width:auto;max-width:min(780px,88%);grid-template-columns:auto minmax(0,420px);align-items:center;gap:22px;padding:20px 24px;animation:swin .35s ease-out}
+@keyframes swin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.story-grid.swin .sb{height:min(360px,64cqh)}
+.story-grid.swin .scene{width:min(320px,34cqw);height:min(320px,58cqh)}
+.story-grid.swin .story-text{font-size:1.15rem;line-height:2.05;margin:6px 2px 12px}
+.story-grid.swin>div:last-child{justify-content:center}
+@media (prefers-reduced-motion:reduce){#app .story-grid.swin{animation:none}}
 /* うでだめし */
 .diag-res{gap:5px;margin:8px 0}.diag-res div{line-height:1.75;font-size:.95rem}
 /* マップ */
@@ -495,7 +505,7 @@ html,body{height:100%;min-height:0;overflow:hidden}
    core：問題生成・データ（DOMに依存しない）
    ルビは {漢字|かんじ} の形で書き、R() で <ruby> に変換する
    ========================================================= */
-const VER='v14.5',VDATE='2026-12-22';
+const VER='v14.6',VDATE='2026-12-22';
 const rnd=n=>Math.floor(Math.random()*n),ri=(a,b)=>a+rnd(b-a+1),pick=a=>a[rnd(a.length)],chance=p=>Math.random()<p;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1333,24 +1343,24 @@ function showStory(first,start){
   const draw=()=>{const pages=list(),p=pages[i];
     const dots=`<div class="dots">${pages.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>`;
     if(p.name){
-      screen(`<div class="panel story-grid">${storyArt(p.art)}<div>${dots}
+      screen(`<div class="swin-bg"><div class="panel story-grid swin">${storyArt(p.art)}<div>${dots}
         <div class="story-title">${R('ヒナに {名前|なまえ}を つけよう！')}</div>
         <div class="story-text" style="min-height:0">${R('これから いっしょに ぼうけんする、たいせつな {相棒|あいぼう}だよ。すきな {名前|なまえ}を つけてね。')}</div>
         <div class="center"><input id="nm" class="name-input" maxlength="10" autocomplete="off" placeholder="オウギ" value="${esc(P.name||'')}">
         <p style="font-size:.9rem;color:#6a5a3a">${R('ひらがな・カタカナで 10もじまで')}</p></div>
-        <div class="row" style="justify-content:flex-end"><button class="btn main" id="bOk">${R('この {名前|なまえ}に きめる ▶')}</button></div></div></div>`);
+        <div class="row" style="justify-content:flex-end"><button class="btn main" id="bOk">${R('この {名前|なまえ}に きめる ▶')}</button></div></div></div></div>`);
       const inp=$('#nm');
       $('#bOk').onclick=()=>{const v=inp.value.replace(/[{}|<>]/g,'').trim().slice(0,10);if(!v){inp.focus();inp.placeholder='なまえを いれてね';return}SE.ok();P.name=v;save();i++;draw()};
       return;
     }
-    screen(`<div class="panel story-grid">
+    screen(`<div class="swin-bg"><div class="panel story-grid swin">
     ${storyArt(p.art)}<div>${dots}
     <div class="story-title">${R(p.t)}</div>
     <div class="story-text">${R(p.x)}</div>
     <div class="row" style="justify-content:space-between">
       <button class="btn small" id="bSkip">${first?R('とばす'):R('タイトルへ')}</button>
       <button class="btn main" id="bNext">${i<pages.length-1?(pages[i+1].name?R('{名前|なまえ}を つける ▶'):R('つぎへ ▶')):first?R('うでだめしへ ▶'):R('おわり')}</button>
-    </div></div></div>`);
+    </div></div></div></div>`);
     $('#bNext').onclick=()=>{SE.tap();if(i<pages.length-1){i++;draw()}else end()};
     $('#bSkip').onclick=()=>{SE.tap();if(first&&!P.name&&i<nameIdx()){i=nameIdx();draw()}else end()};
   };
@@ -1858,9 +1868,9 @@ function showEnding(start){
     {bg:'sc-sky sc-cloud',imgs:[[HERO_IMG,'left:50%;transform:translateX(-50%);height:90%']],x:`${n}は {大|おお}きく つばさを ひろげて、{空|そら}へ まいあがりました。ジャングルの {王者|おうじゃ}として。そして、ワオ{君|くん}の {兄弟|きょうだい}として。`},
     {bg:'sc-home',imgs:[[WAO_IMG,'left:50%;transform:translateX(-50%);height:88%']],x:`おめでとう！ きみの {算数|さんすう}の {力|ちから}が ${n}を {王者|おうじゃ}に したんだ！ ずかんを {全部|ぜんぶ} うめたり、★3つを めざしたり、まだまだ ぼうけんは つづくよ！`}
   ];
-  let i=start||0;const draw=()=>{const p=pages[i];screen(`<div class="panel story-grid"><div class="scene ${p.bg}">${p.imgs.map(([s,st])=>`<img src="${s}" alt="" style="${st}">`).join('')}</div><div>
+  let i=start||0;const draw=()=>{const p=pages[i];screen(`<div class="swin-bg"><div class="panel story-grid swin"><div class="scene ${p.bg}">${p.imgs.map(([s,st])=>`<img src="${s}" alt="" style="${st}">`).join('')}</div><div>
     <div class="story-title center">${i===0?'👑 ':''}${R(i===0?'ジャングルの {王者|おうじゃ}':'')}</div><div class="story-text">${R(p.x)}</div>
-    <div class="row" style="justify-content:flex-end"><button class="btn main" id="bN">${R(i<pages.length-1?'つぎへ ▶':'マップへ ▶')}</button></div></div></div>`);
+    <div class="row" style="justify-content:flex-end"><button class="btn main" id="bN">${R(i<pages.length-1?'つぎへ ▶':'マップへ ▶')}</button></div></div></div></div>`);
     $('#bN').onclick=()=>{SE.tap();if(i<pages.length-1){i++;draw()}else showMap()}};
   bgmPlay('map');SE.clear();draw();
 }
