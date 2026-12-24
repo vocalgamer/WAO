@@ -345,6 +345,8 @@ ruby{ruby-position:over;ruby-align:center}rt{font-size:.5em;font-weight:700;lett
 /* v14.3 最後の敵（ジャングルの王 ジャガー）は大きく */
 .fighter.foe.king{width:62%;height:100%;right:-3%;bottom:4%}
 .fighter.foe.king img{height:84%;width:auto;max-width:100%;aspect-ratio:470/275;object-fit:cover;object-position:50% 50%}
+.fighter.foe.king.kwhole img{height:auto;width:auto;max-height:none;max-width:100%;aspect-ratio:470/419;object-fit:cover;object-position:50% 48%;height:76%;flex-shrink:1;min-height:0}
+.fighter.foe.king.kwhole .nm,.fighter.foe.king.kwhole .hpbar{flex-shrink:0} /* コース2のシロナガスクジラ：しっぽまで全部見せる */
 @keyframes fbob{50%{transform:translateY(-10px)}}
 .stage.shoot .fighter .nm{font-size:.68rem}
 .answers.shooting{display:none}
@@ -485,6 +487,25 @@ html,body{height:100%;min-height:0;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.phone{animation:none;transform:rotate(-90deg)}}
 
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* v16.0 コース2（山・川・海） */
+.map.c2{background:linear-gradient(#86c96e,#5aa24f 55%,#4a9447)}
+.map.c2:before,.map.c2:after{display:none}
+h2.dexc{margin:16px 0 0;padding:4px 10px;border-radius:12px;background:#24502f;color:#fff;font-size:1.15rem}
+h2.dexc small{font-size:.8rem;opacity:.85}
+.stage.c2 .hang{display:none}
+.stage.c2 .far{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cpath d='M0 200L60 70L110 140L170 40L240 150L300 80L360 140L400 100V200Z' fill='%23577a8a'/%3E%3Cpath d='M170 40L152 72L166 66L178 76L190 62Z M60 70L48 96L60 90L70 98Z M300 80L288 104L300 98L312 106Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x;background-size:auto 100%;opacity:.55}
+.stage.st-beach .far,.stage.st-reef .far,.stage.st-sea .far{background:linear-gradient(transparent 58%,#4ab0e0 58%,#1f6fae);opacity:.75}
+.stage.st-deep .far{background:none}
+.stage.st-snow .ground{background:linear-gradient(#ffffff,#cfe0ec);border-top:3px solid #fff}
+.stage.st-water .ground{background:linear-gradient(#6cc4ea,#2a76a6);border-top:3px solid #c8f0ff}
+.stage.st-beach .ground{background:linear-gradient(#f6e2ac,#d8b673);border-top:3px solid #fff4cf}
+.stage.st-reef .ground{background:radial-gradient(circle at 15% 40%,#ff8a7a 0 7%,transparent 8%),radial-gradient(circle at 48% 55%,#ffb36b 0 6%,transparent 7%),radial-gradient(circle at 82% 35%,#e86aa8 0 7%,transparent 8%),linear-gradient(#ffe0c4,#e7b48e);border-top:3px solid #fff0dd}
+.stage.st-sea .ground{background:linear-gradient(#2f8fd0,#14508a);border-top:3px solid #a8e4ff}
+.stage.st-deep .ground{background:linear-gradient(#10284f,#050d20);border-top:3px solid #2a5a9a}
+.stage.st-deep .srays{opacity:.3}
+.sc-sea{background:linear-gradient(#5fb2ff,#bfe3ff 55%,#3aa0d8 56%,#1d5fa0)}
+.sc-sea:before{content:"🌊🐋🌊🐬🌊";position:absolute;left:0;right:0;bottom:2%;font-size:3rem;opacity:.6;text-align:center;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -509,7 +530,7 @@ html,body{height:100%;min-height:0;overflow:hidden}
    core：問題生成・データ（DOMに依存しない）
    ルビは {漢字|かんじ} の形で書き、R() で <ruby> に変換する
    ========================================================= */
-const VER='v15.3',VDATE='2026-12-23';
+const VER='v16.1',VDATE='2026-12-24';
 const rnd=n=>Math.floor(Math.random()*n),ri=(a,b)=>a+rnd(b-a+1),pick=a=>a[rnd(a.length)],chance=p=>Math.random()<p;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1086,7 +1107,7 @@ G.w_shiki=T=>{const k=rnd(3);let text,ans,others,ex;
 const ENEMY_NAMES={1:'ハクトウワシ',2:'ハクトウワシのおやこ',3:'ワシミミズク',4:'シロフクロウ',5:'オニオオハシ',6:'メンフクロウ',7:'コンゴウインコ',8:'ベニコンゴウインコ',9:'ルリコンゴウインコ',11:'クジャク',12:'ツバメ',13:'キジ',14:'ヤツガシラ',15:'アオサギ',16:'タンチョウ',17:'サイチョウ',18:'ヒバリ',19:'コウノトリ',20:'アカゲラ',21:'カワセミ',22:'ウズラ',23:'オオルリ',24:'ショウジョウトキ',25:'ナマケモノ',26:'コマドリ',27:'キセキレイ',28:'メジロ',29:'カササギ',30:'ワオキツネザル',31:'ハチクイ',32:'ヒヨドリ',33:'テナガザル',34:'スズメ',35:'ニホンザル',36:'キジバト',37:'カラス',38:'アオカケス',39:'オマキザル',40:'シカ',41:'ワオキツネザル（{子|こ}ども）',42:'ウサギ',43:'モモンガ',44:'カワウソ',45:'リス',46:'マーモット',47:'カピバラ',48:'キツネ',49:'アイベックス',50:'タヌキ',51:'ビーバー',52:'オオカミ',53:'アナグマ',54:'イノシシ',55:'ヒグマ',56:'ホワイトタイガー',57:'トラ',58:'ライオン',59:'バイソン',60:'シロイワヤギ',61:'ゾウ',62:'クロヒョウ',63:'サイ',64:'ユキヒョウ',65:'ジャガー',66:'キリン',67:'オオアリクイ',68:'オカピ',69:'スイギュウ',70:'カバ',71:'ブチハイエナ',72:'マレーバク',73:'シマウマ',74:'ラクダ',75:'ヤマアラシ',76:'センザンコウ',77:'アルマジロ',78:'アルパカ',79:'ワニ',80:'クロコダイル',81:'クズリ',82:'ニシキヘビ',83:'ボア',84:'ジャコウネコ',85:'フェネック',86:'マングローブヘビ',87:'ミドリニシキヘビ',88:'オオコウモリ',89:'コブラ',90:'コウモリ',91:'ハイエナ',92:'リクガメ',93:'ウミガメ',94:'カエル',95:'マルハナバチ',96:'ヤドクガエル',97:'アカメアマガエル',98:'イグアナ',99:'ツノトカゲ',100:'コモドオオトカゲ',101:'サンショウウオ',102:'エリマキトカゲ',103:'カメレオン',104:'ヒキガエル',105:'ヤモリ',106:'タランチュラ',107:'カブトムシ',108:'セミ',109:'カマキリ',110:'バッタ',111:'クロウミツバメ',112:'モモイロペリカン',113:'クマタカ',114:'エゾセンニュウ',115:'ハヤブサ',116:'ドングリキツツキ'};
 /* 元画像が右向きのもの（敵は左向きに見せたいので反転）。ほかはすべて左向き */
 const FLIP_FOE=new Set([96]);
-const AREAS=[
+let AREAS=[
  {name:'はじまりの{森|もり}',topic:'{数|かず}のしくみ',icon:'🌳',bg:['#7cc46a','#2f7a45'],deco:'🌳🌿🌳🌿',x:18,y:88,
   pool:[34,28,18,12,36,26,27,22,45,42,37,114],boss:3,skills:[['n_blocks',1],['n_place',1],['n_compose',1],['n_tens',2],['n_line',2],['n_compare',2],['n_near',3],['n_word',1]]},
  {name:'ツタの{小道|こみち}',topic:'たし{算|ざん}',icon:'🌿',bg:['#8fd07a','#2f6b3a'],deco:'🌿🍃🌿🍃',x:50,y:82,
@@ -1110,6 +1131,32 @@ const AREAS=[
  {name:'{王者|おうじゃ}の{山|やま}',topic:'{文章題|ぶんしょうだい}と まとめ',icon:'👑',bg:['#ffcf8a','#7a3a2a'],deco:'⛰️🌋⛰️🌋',x:18,y:12,final:true,
   pool:[1,2,62,113],boss:65,skills:[['w_add',1],['w_sub',1],['w_diff',2],['w_mul',2],['w_mix',2],['w_rev',3],['w_times',3],['w_shiki',1],['w_two',2],['w_more',2]]}
 ];
+
+/* =========================================================
+   v16.0 コース2「山・川・海」：山の ふもとから のぼって、谷川を くだり、湖・大きな川・干潟を とおって 海へ。
+   さいごは 大海原の 王 シロナガスクジラ。単元の ならびと 問題は コース1と 同じ（2年生の はんい）。
+   敵の 画像（enemy_201〜311.png）が まだ ない あいだは、絵文字で 代わりに 表示する（foePH）
+   ========================================================= */
+const E2=[[201,'ハリネズミ','🦔'],[202,'モグラ','🐀'],[203,'ハツカネズミ','🐁'],[204,'テントウムシ','🐞'],[205,'モンシロチョウ','🦋'],[206,'カタツムリ','🐌'],[207,'ダンゴムシ','🪲'],[208,'ヒツジ','🐑'],[209,'ウマ','🐎'],[210,'ウシ','🐄'],[211,'ツキノワグマ','🐻'],[212,'ニホンカモシカ','🐐'],[213,'ヤマネ','🐭'],[214,'テン','🦡'],[215,'クワガタムシ','🪲'],[216,'オオムラサキ','🦋'],[217,'レッサーパンダ','🦝'],[218,'ジャイアントパンダ','🐼'],[219,'アライグマ','🦝'],[220,'スカンク','🦨'],[221,'マウンテンゴリラ','🦍'],[222,'ライチョウ','🐦'],[223,'オコジョ','🦦'],[224,'ヤク','🐂'],[225,'ナキウサギ','🐹'],[226,'ビッグホーン','🐏'],[227,'ジャコウウシ','🐃'],[228,'トナカイ','🦌'],[229,'イヌワシ','🦅'],[230,'アンデスコンドル','🦅'],[231,'ヤマメ','🐟'],[232,'イワナ','🐟'],[233,'サワガニ','🦀'],[234,'ホタル','✨'],[235,'オニヤンマ','🪰'],[236,'アメンボ','🦟'],[237,'カワガラス','🐦'],[238,'カジカガエル','🐸'],[239,'イシガメ','🐢'],[240,'ピューマ','🐆'],[241,'ハクチョウ','🦢'],[242,'カルガモ','🦆'],[243,'オシドリ','🦆'],[244,'フラミンゴ','🦩'],[245,'ワカサギ','🐟'],[246,'ブラックバス','🐟'],[247,'タガメ','🪲'],[248,'ゲンゴロウ','🪲'],[249,'ウーパールーパー','🦎'],[250,'イモリ','🦎'],[251,'ヘラジカ','🦌'],[252,'ナマズ','🐟'],[253,'コイ','🎏'],[254,'アメリカザリガニ','🦞'],[255,'ドジョウ','🐟'],[256,'ウナギ','🐍'],[257,'ピラニア','🐟'],[258,'ピラルク','🐟'],[259,'アリゲーターガー','🐊'],[260,'アマゾンカワイルカ','🐬'],[261,'アユ','🐟'],[262,'デンキウナギ','⚡'],[263,'シオマネキ','🦀'],[264,'ムツゴロウ','🐟'],[265,'アサリ','🐚'],[266,'ヤドカリ','🐚'],[267,'カブトガニ','🦀'],[268,'ハマシギ','🐦'],[269,'イソギンチャク','🌺'],[270,'ウミウシ','🐌'],[271,'クロツラヘラサギ','🦢'],[272,'アメフラシ','🐌'],[273,'オオワシ','🦅'],[274,'ヒトデ','⭐'],[275,'ウニ','🌰'],[276,'サザエ','🐚'],[277,'カモメ','🕊️'],[278,'ゴマフアザラシ','🦭'],[279,'アシカ','🦭'],[280,'ラッコ','🦦'],[281,'コウテイペンギン','🐧'],[282,'ツノメドリ','🐦'],[283,'イセエビ','🦞'],[284,'ゾウアザラシ','🦭'],[285,'カクレクマノミ','🐠'],[286,'ナンヨウハギ','🐟'],[287,'チョウチョウウオ','🐠'],[288,'ハリセンボン','🐡'],[289,'タツノオトシゴ','🐉'],[290,'ウツボ','🐍'],[291,'マダコ','🐙'],[292,'ミノカサゴ','🐠'],[293,'マンタ','🐟'],[294,'ジュゴン','🦭'],[295,'シュモクザメ','🦈'],[296,'バンドウイルカ','🐬'],[297,'トビウオ','🐟'],[298,'クロマグロ','🐟'],[299,'マイワシ','🐟'],[300,'メカジキ','🐟'],[301,'マンボウ','🐟'],[302,'ジンベエザメ','🦈'],[303,'ザトウクジラ','🐋'],[304,'アホウドリ','🕊️'],[305,'ミズクラゲ','🎐'],[306,'ホホジロザメ','🦈'],[307,'チョウチンアンコウ','🐟'],[308,'ダイオウイカ','🦑'],[309,'マッコウクジラ','🐳'],[310,'シャチ','🐋'],[311,'シロナガスクジラ','🐳']];
+E2.forEach(([id,n])=>ENEMY_NAMES[id]=n);
+const EMOJI2={};E2.forEach(([id,,e])=>EMOJI2[id]=e);
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const AREAS2=[
+ {name:'ふもとの{野原|のはら}',icon:'🌼',bg:['#bfe8a0','#5a9a3a'],deco:'🌼🌾🌼🌾',st:'field',x:12,y:88,pool:range(201,210),boss:211},
+ {name:'{山|やま}の{森|もり}',icon:'🌲',bg:['#a9d98f','#2f6a3a'],deco:'🌲🌲🍄🌲',st:'mtn',x:12,y:60,pool:range(212,220),boss:221},
+ {name:'{雪|ゆき}の{山頂|さんちょう}',icon:'🏔️',bg:['#d8ecff','#7d9cb8'],deco:'❄️🏔️❄️🏔️',st:'snow',x:20,y:22,pool:range(222,229),boss:230},
+ {name:'{谷川|たにがわ}の{渓谷|けいこく}',icon:'🪨',bg:['#b9e0d0','#3f6f5a'],deco:'🪨🌿🪨🌿',st:'water',x:40,y:26,pool:range(231,239),boss:240},
+ {name:'{山|やま}の{湖|みずうみ}',icon:'🦢',bg:['#bfe6f5','#3f8aa8'],deco:'🌾🪷🌾🪷',st:'water',x:36,y:52,pool:range(241,250),boss:251},
+ {name:'{大|おお}きな{川|かわ}',icon:'🏞️',bg:['#a8dcef','#2f6f8a'],deco:'🌾🪨🌾🪨',st:'water',x:52,y:62,pool:range(252,261),boss:262},
+ {name:'しおだまりの{干潟|ひがた}',icon:'🦀',bg:['#e6f2f5','#8aa8a0'],deco:'🐚🪨🐚🪨',st:'beach',x:46,y:86,pool:range(263,272),boss:273},
+ {name:'すなはまの{海岸|かいがん}',icon:'🐚',bg:['#bfe9ff','#4aa3d8'],deco:'🌴⛱️🌴⛱️',st:'beach',x:64,y:90,pool:range(274,283),boss:284},
+ {name:'サンゴの{海|うみ}',icon:'🪸',bg:['#7fdcf0','#1f8ab0'],deco:'🪸🐚🪸🐚',st:'reef',x:86,y:72,pool:range(285,294),boss:295},
+ {name:'{沖|おき}の{大海原|おおうなばら}',icon:'🐬',bg:['#5fc0ef','#155f9a'],deco:'🌊🌊🌊🌊',st:'sea',x:80,y:44,pool:range(296,305),boss:306},
+ {name:'{大海原|おおうなばら}の{果|は}て',icon:'👑',bg:['#2a6fb0','#081c40'],deco:'🫧🌊🫧🌊',st:'deep',x:86,y:14,final:true,pool:range(307,310),boss:311}
+];
+AREAS2.forEach((a,i)=>{a.topic=AREAS[i].topic;a.skills=AREAS[i].skills});
+const COURSES=[AREAS,AREAS2];
+const COURSE_INFO=[{name:'ジャングル コース',icon:'🌴'},{name:'{山|やま}・{川|かわ}・{海|うみ} コース',icon:'🌊'}];
 const SKILL_AREA={};AREAS.forEach((a,i)=>a.skills.forEach(([s])=>SKILL_AREA[s]=i));
 G.w_mix=T=>{const ai=rnd(10),A=AREAS[ai],c=A.skills.filter(s=>s[1]<=Math.max(2,T)),s=pick(c)[0];const q=G[s](Math.max(2,T));q.skill=s;q.mixArea=ai;return q};
 const SKILL_LABEL={n_blocks:'数のまとまり（1000・100・10・1）を読む',n_place:'位（くらい）の数字',n_compose:'100がいくつ・10がいくつで数を作る',n_tens:'10や100をいくつ集めた数',n_line:'数直線のめもりを読む',n_compare:'数の大小（＞・＜）',n_near:'〜より10大きい・100小さい数',
@@ -1127,7 +1174,7 @@ const SKILL_LABEL={n_blocks:'数のまとまり（1000・100・10・1）を読�
  w_shiki:'文章題（しきをえらぶ）',w_two:'文章題（2だんかい）',w_more:'文章題（〜より多い・少ない）'};
 /* 文章題（読みとり練習）は 出やすくする */
 const WORD_SKILLS=new Set(['n_word','add_word','sub_word','k_word','l_word','v_word','t_word','f_word','fr_word','g_word','w_add','w_sub','w_diff','w_mul','w_rev','w_times','w_shiki','w_two','w_more']);
-if(typeof module!=='undefined')module.exports={G,AREAS,ENEMY_NAMES,R,plain,SKILL_LABEL,hiki,hon,fun,HIKI,HON,FUNr,clockLabel,clockKey};
+if(typeof module!=='undefined')module.exports={G,AREAS,AREAS2,COURSES,ENEMY_NAMES,R,plain,SKILL_LABEL,hiki,hon,fun,HIKI,HON,FUNr,clockLabel,clockKey};
 </script>
 
 <script>
@@ -1146,18 +1193,30 @@ const MAXHP=5,NORMAL_HP=3,BOSS_HP=7,FINAL_HP=9;
 
 /* ---------- セーブ ---------- */
 const SAVE_KEY='wao_jungle_v11';
-function newProfile(){return {ver:11,name:'',xp:0,stars:Array(11).fill(0),cleared:Array(11).fill(false),dex:{},skills:{},area:Array.from({length:11},()=>({r:0,w:0})),diag:null,storySeen:false,sound:true,bgm:true,fruit:0,mapPos:null,days:{last:'',streak:0,total:0},answered:0,correct:0,king:false,finalOpenSeen:false}}
+function newProfile(){return {ver:11,name:'',xp:0,stars:Array(11).fill(0),cleared:Array(11).fill(false),dex:{},skills:{},area:Array.from({length:11},()=>({r:0,w:0})),diag:null,storySeen:false,sound:true,bgm:true,fruit:0,mapPos:null,days:{last:'',streak:0,total:0},answered:0,correct:0,king:false,finalOpenSeen:false,course:0,other:null,c2Seen:false}}
 let P=newProfile();
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s&&s.ver===11){P=Object.assign(newProfile(),s)}else{const old=JSON.parse(localStorage.getItem('owgi_math_profile')||'null');if(old&&old.eagleName)P.name=String(old.eagleName).replace(/[{}|<>]/g,'').slice(0,10)}}catch(e){}
 for(const k in P.dex)if(!ENEMY_NAMES[k])delete P.dex[k]; // 消した敵（例：117）が図鑑の数に残らないように
 P.sound=true;P.bgm=true;if(!(P.fruit>=0))P.fruit=0;
+/* v16.0 コース：いま あそんでいる コースの きろくは P.stars などに、もう一方の コースの きろくは P.other に しまう（ほかの コードは そのまま うごく） */
+const CFIELDS=['stars','cleared','area','king','finalOpenSeen','mapPos'];
+function blankCourse(){return {stars:Array(11).fill(0),cleared:Array(11).fill(false),area:Array.from({length:11},()=>({r:0,w:0})),king:false,finalOpenSeen:false,mapPos:null}}
+let CUR=0;
+function syncCourse(){CUR=P.course===1?1:0;AREAS=COURSES[CUR]}
+function setCourse(c){if((P.course===1?1:0)!==c){const cur={};CFIELDS.forEach(k=>cur[k]=P[k]);const o=Object.assign(blankCourse(),P.other||{});CFIELDS.forEach(k=>P[k]=o[k]);P.other=cur;P.course=c;save()}syncCourse()}
+function courseRec(c){return c===CUR?P:Object.assign(blankCourse(),P.other||{})}
+const FINAL=()=>AREAS[10];
+syncCourse();
+/* 敵の画像が まだ ない（コース2）ときは、絵文字の 絵で 代わりに 見せる */
+function foePH(id){const e=EMOJI2[id]||'❓';return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><text x="256" y="290" font-size="340" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">${e}</text></svg>`)}
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&!t.dataset.ph){const m=(t.getAttribute('src')||'').match(/enemy_(\d+)\.png/);if(m){t.dataset.ph='1';t.src=foePH(+m[1])}}},true);
 var DEV={on:false,snap:null,inv:false,one:false,skill:null,tier:2,shoot:false};
 const save=()=>{if(DEV.on)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(P))}catch(e){}};
 const NAME=()=>esc(P.name||'オウギ');
 const nameR=()=>(P.name||'オウギ').replace(/[{}|<>]/g,'');
 const level=()=>1+Math.floor(P.xp/120);
 const clearedCount=()=>P.cleared.slice(0,10).filter(Boolean).length;
-function rankTitle(){if(P.king)return 'ジャングルの {王者|おうじゃ}';const c=clearedCount();return c>=10?'ジャングルの {勇者|ゆうしゃ}':c>=7?'{大空|おおぞら}の せんし':c>=4?'{森|もり}の ハンター':c>=2?'わかワシ':'ヒナ'}
+function rankTitle(){if(P.king)return CUR?'{大海原|おおうなばら}の {王者|おうじゃ}':'ジャングルの {王者|おうじゃ}';const c=clearedCount();return c>=10?(CUR?'{海|うみ}の {勇者|ゆうしゃ}':'ジャングルの {勇者|ゆうしゃ}'):c>=7?'{大空|おおぞら}の せんし':c>=4?'{森|もり}の ハンター':c>=2?'わかワシ':'ヒナ'}
 function touchDay(){const d=new Date(),k=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;if(P.days.last===k)return;const y=new Date(d.getTime()-864e5),yk=`${y.getFullYear()}-${y.getMonth()+1}-${y.getDate()}`;P.days.streak=P.days.last===yk?P.days.streak+1:1;P.days.last=k;P.days.total++;save()}
 
 /* ---------- サウンド（WebAudio。タブを離れたら止める） ---------- */
@@ -1291,6 +1350,7 @@ function screen(html){closeOverlay();app.innerHTML=html;devBadge();fitAll();setT
    タイトル
    ========================================================= */
 function showTitle(){
+  syncCourse();
   const has=!!P.name&&P.storySeen;
   /* v14.4 タイトル画像（title.jpg）にボタンが描いてある。その上に見えないボタンを重ねる（座標は画像1672×941に対する％） */
   const hot=(id,x0,y0,x1,y1,off)=>`<button class="thot${off?' off':''}" id="${id}" style="left:${x0/16.72}%;top:${y0/9.41}%;width:${(x1-x0)/16.72}%;height:${(y1-y0)/9.41}%"${off?' tabindex="-1"':''}></button>`;
@@ -1423,25 +1483,46 @@ function diagDone(res){
    ========================================================= */
 function areaAcc(i){const a=P.area[i];return a.r+a.w?a.r/(a.r+a.w):null}
 function recommendArea(){let best=-1,bv=2;for(let i=0;i<10;i++){const acc=areaAcc(i);const v=(acc==null?.75:acc)+(P.cleared[i]?.25:0);if(v<bv){bv=v;best=i}}return best}
+const MAPDECO1=[[5,70,'🌴'],[30,96,'🌳'],[66,95,'🌴'],[93,90,'🌿'],[95,55,'🌳'],[26,26,'🌴'],[60,48,'🌺'],[6,28,'🌳'],[92,32,'🌴'],[36,6,'🦜'],[68,7,'🌳'],[56,72,'🍄'],[24,72,'🌿'],[84,62,'🌺'],[48,30,'🌿']];
+const MAPDECO2=[[6,44,'🌲'],[26,46,'🌲'],[4,74,'🌲'],[24,70,'🌳'],[26,96,'🌼'],[4,97,'🌼'],[30,4,'☁️'],[52,8,'☁️'],[62,48,'⛵'],[94,96,'🌊'],[96,40,'🌊'],[70,66,'🌊'],[36,80,'🌾'],[60,30,'🦅']];
+/* マップの絵：コース1＝ジャングルの川、コース2＝山（雪）→ 谷川 → 湖 → 川 → 海 */
+function mapArt(path){
+  if(!CUR)return `<svg class="path" viewBox="0 0 100 125" preserveAspectRatio="none"><polyline points="0,74 14,82 30,76 44,64 60,66 78,58 92,48 100,46" fill="none" stroke="#3aa7d6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><polyline points="0,74 14,82 30,76 44,64 60,66 78,58 92,48 100,46" fill="none" stroke="#c4f1ff" stroke-width="1.6" stroke-dasharray="4 5" opacity=".7"/><polyline points="${path}" fill="none" stroke="#f3dca0" stroke-width="2.4" stroke-dasharray="3 2.2" stroke-linecap="round" opacity=".9"/></svg>`;
+  return `<svg class="path" viewBox="0 0 100 125" preserveAspectRatio="none"><defs><linearGradient id="sea2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fd0ef"/><stop offset="1" stop-color="#1a5a9c"/></linearGradient><linearGradient id="deep2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2a7fc0" stop-opacity="0"/><stop offset="1" stop-color="#0a2a5a" stop-opacity=".8"/></linearGradient><linearGradient id="mt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8b4"/><stop offset=".55" stop-color="#6f8a6a"/><stop offset="1" stop-color="#4f8a4a" stop-opacity="0"/></linearGradient></defs>
+    <polygon points="68,0 100,0 100,125 50,125 56,112 64,96 66,72 72,48 74,24" fill="url(#sea2)"/><polygon points="70,0 100,0 100,40 76,30" fill="url(#deep2)"/>
+    <polyline points="68,0 74,24 72,48 66,72 64,96 56,112 50,125" fill="none" stroke="#f6e2ac" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="24,64 46,18 68,66" fill="#7a8f9a"/><polygon points="46,18 68,66 52,66" fill="#5f7480"/>
+    <polygon points="-6,70 20,10 44,70" fill="#8a9ca6"/><polygon points="20,10 44,70 26,70" fill="#6a7e8a"/>
+    <polygon points="20,10 15.5,21 18.5,19.5 21,22 24.5,19.5" fill="#fff"/><polygon points="46,18 42,26.5 45,25 47.5,27.5 50.5,25" fill="#fff"/>
+    <polygon points="-6,70 44,70 68,66 66,78 -6,82" fill="#5aa24f"/>
+    <ellipse cx="36" cy="65" rx="10" ry="6.5" fill="#62c2e6" stroke="#d6f4ff" stroke-width="1"/>
+    <polyline points="20,27 40,32.5 36,65 52,77.5 48,107.5 57,116" fill="none" stroke="#3aa7d6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+    <polyline points="20,27 40,32.5 36,65 52,77.5 48,107.5 57,116" fill="none" stroke="#c4f1ff" stroke-width="1.2" stroke-dasharray="3 4" opacity=".8"/>
+    ${[[80,60],[90,85],[78,100],[92,110],[86,30],[94,50]].map(([x,y])=>`<path d="M${x-4} ${y}q2 -2 4 0t4 0" fill="none" stroke="#e8fbff" stroke-width=".8" opacity=".8"/>`).join('')}
+    <polyline points="${path}" fill="none" stroke="#fff3c4" stroke-width="2.4" stroke-dasharray="3 2.2" stroke-linecap="round" opacity=".95"/></svg>`;
+}
 function showMap(){
+  syncCourse();
   const finalOpen=clearedCount()>=10,rec=recommendArea();
   const path=AREAS.map(a=>`${a.x},${a.y*1.25}`).join(' ');
   screen(`<div class="mapscr"><div class="mapside"><div class="maphead"><span class="rank">🦅 ${NAME()}　Lv.${level()}　<span style="font-size:.85em">${R(rankTitle())}</span></span>
-    <span class="row"><span class="chip fruitc" id="fruitC">🍌 ${P.fruit}</span><span class="chip">⭐ ${P.stars.reduce((a,b)=>a+b,0)}/33</span><span class="chip">📖 ${Object.keys(P.dex).length}/${ALL_ENEMIES.length}</span></span></div>
-    <div class="maphelp">${R('さわった ところへ {飛|と}んでいくよ！ くだものを {集|あつ}めよう。🐒に ぶつかると おとしちゃう！')}</div></div>
-    <div class="map" id="map">
-      <svg class="path" viewBox="0 0 100 125" preserveAspectRatio="none"><polyline points="0,74 14,82 30,76 44,64 60,66 78,58 92,48 100,46" fill="none" stroke="#3aa7d6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><polyline points="0,74 14,82 30,76 44,64 60,66 78,58 92,48 100,46" fill="none" stroke="#c4f1ff" stroke-width="1.6" stroke-dasharray="4 5" opacity=".7"/><polyline points="${path}" fill="none" stroke="#f3dca0" stroke-width="2.4" stroke-dasharray="3 2.2" stroke-linecap="round" opacity=".9"/></svg>
-      ${[[5,70,'🌴'],[30,96,'🌳'],[66,95,'🌴'],[93,90,'🌿'],[95,55,'🌳'],[26,26,'🌴'],[60,48,'🌺'],[6,28,'🌳'],[92,32,'🌴'],[36,6,'🦜'],[68,7,'🌳'],[56,72,'🍄'],[24,72,'🌿'],[84,62,'🌺'],[48,30,'🌿']].map(([x,y,e])=>`<span class="dt" style="left:${x}%;top:${y}%">${e}</span>`).join('')}
+    <span class="row"><span class="chip fruitc" id="fruitC">🍌 ${P.fruit}</span><span class="chip">${COURSE_INFO[CUR].icon} ${R(COURSE_INFO[CUR].name)}</span><span class="chip">⭐ ${P.stars.reduce((a,b)=>a+b,0)}/33</span><span class="chip">📖 ${Object.keys(P.dex).length}/${ALL_ENEMIES.length}</span></span></div>
+    <div class="maphelp">${R(`さわった ところへ {飛|と}んでいくよ！ くだものを {集|あつ}めよう。${CUR?'🦀':'🐒'}に ぶつかると おとしちゃう！`)}</div></div>
+    <div class="map${CUR?' c2':''}" id="map">
+      ${mapArt(path)}
+      ${(CUR?MAPDECO2:MAPDECO1).map(([x,y,e])=>`<span class="dt" style="left:${x}%;top:${y}%">${e}</span>`).join('')}
       ${AREAS.map((a,i)=>{const lock=a.final&&!finalOpen;return `<button class="node ${P.cleared[i]?'done':''} ${lock?'lock':''} ${i===rec&&!lock?'rec':''}" style="left:${a.x}%;top:${a.y}%" data-i="${i}">
         ${i===rec&&!lock?`<span class="badge">${R('おすすめ')}</span>`:''}
         <span class="disc">${lock?'🔒':a.icon}</span><span class="nm">${R(a.name)}</span><span class="st">${a.final?(P.king?'👑':''):'★'.repeat(P.stars[i])}</span></button>`}).join('')}
     </div>
-    <div class="mapside r"><div class="mapbtns"><button class="btn" id="bDex">📖 ${R('ずかん')}</button><button class="btn" id="bTitle">🏠 ${R('タイトル')}</button></div></div></div>`);
+    <div class="mapside r"><div class="mapbtns"><button class="btn green" id="bCourse">${CUR?'🌴 '+R('ジャングル コースへ'):'🌊 '+R('{山|やま}・{川|かわ}・{海|うみ} コースへ')}</button><button class="btn" id="bDex">📖 ${R('ずかん')}</button><button class="btn" id="bTitle">🏠 ${R('タイトル')}</button></div></div></div>`);
   bgmPlay('map');
   mapGame(finalOpen);
   $('#bDex').onclick=()=>{SE.tap();showDex()};
   $('#bTitle').onclick=()=>{SE.tap();showTitle()};
-  if(finalOpen&&!P.finalOpenSeen){P.finalOpenSeen=true;save();setTimeout(()=>overlay(`<h3 class="good">${R('{王者|おうじゃ}の {山|やま}への {道|みち}が ひらいた！')}</h3><p>${R('10の エリアの ボスを {全部|ぜんぶ} たおした！ さいごの しれん、{王者|おうじゃ}の {山|やま}へ {行|い}こう！')}</p><div class="center"><button class="btn main" onclick="closeOverlay()">${R('よし！')}</button></div>`,true),300)}
+  $('#bCourse').onclick=()=>{SE.tap();if(MG){P.mapPos=[+MG.x.toFixed(3),+MG.y.toFixed(3)];MG.dead=true}setCourse(1-CUR);showMap();
+    if(CUR===1&&!P.c2Seen){P.c2Seen=true;save();setTimeout(()=>overlay(`<h3 class="good">🌊 ${R('{山|やま}・{川|かわ}・{海|うみ} コース')}</h3><p>${R(`ふもとの {野原|のはら}から {山|やま}に のぼって、{川|かわ}を くだり、{海|うみ}へ {行|い}こう！ あたらしい なかまが ${ALL_ENEMIES.filter(id=>id>200).length}ひき まってるよ。さいごは {大海原|おおうなばら}の {王|おう}！`)}</p><p style="font-size:.9rem">${R('ジャングル コースへは、マップの みどりの ボタンで いつでも もどれるよ。')}</p><div class="center"><button class="btn main" onclick="closeOverlay()">${R('しゅっぱつ！')}</button></div>`,true),300)}};
+  if(finalOpen&&!P.finalOpenSeen){P.finalOpenSeen=true;save();setTimeout(()=>overlay(`<h3 class="good">${R(`${FINAL().name}への {道|みち}が ひらいた！`)}</h3><p>${R(`10の エリアの ボスを {全部|ぜんぶ} たおした！ さいごの しれん、${FINAL().name}へ {行|い}こう！`)}</p><div class="center"><button class="btn main" onclick="closeOverlay()">${R('よし！')}</button></div>`,true),300)}
 }
 
 /* ---------- マップ・アクション（オウギワシを動かす） ---------- */
@@ -1464,7 +1545,7 @@ function mapGame(finalOpen){
   const setFruit=()=>{const c=$('#fruitC');if(c)c.textContent='🍌 '+P.fruit};
   for(let i=0;i<7;i++){const [x,y]=free();add('fruit',x,y,pick(MFRUITS))}
   const monN=clearedCount()>=4?3:2;
-  for(let i=0;i<monN;i++){const [x,y]=free();const a=Math.random()*6.28;add('mon',x,y,'🐒',{vx:Math.cos(a)*.07,vy:Math.sin(a)*.07,turn:1+Math.random()*2})}
+  for(let i=0;i<monN;i++){const [x,y]=free();const a=Math.random()*6.28;add('mon',x,y,CUR?'🦀':'🐒',{vx:Math.cos(a)*.07,vy:Math.sin(a)*.07,turn:1+Math.random()*2})}
   // 入力
   const toLocal=e=>{const r=map.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
   const setT=(e,mark)=>{const [x,y]=toLocal(e);g.tx=Math.min(.97,Math.max(.03,x));g.ty=Math.min(.97,Math.max(.04,y));g.arrivedAt=-1;
@@ -1561,7 +1642,7 @@ function startArea(ai,startFi){
       <span class="hearts" id="hearts"></span>
       <button class="btn small" id="bPause">⏸</button>
     </div>
-    <div class="stage" id="stage" style="background:linear-gradient(${A.bg[0]},${A.bg[1]})">
+    <div class="stage${A.st?' c2 st-'+A.st:''}" id="stage" style="background:linear-gradient(${A.bg[0]},${A.bg[1]})">
       <div class="far"></div><div class="srays"></div><div class="deco">${A.deco}</div><div class="ground"></div><div class="hang"></div><div class="speedl"></div>
       <div class="fighter hero" id="hero"><img src="${HERO_IMG}" alt=""><span class="nm">${NAME()}</span></div>
       <div class="fighter foe" id="foe"><div class="hpbar" id="hpbar"></div><img id="foeImg" alt=""><span class="nm" id="foeName"></span></div>
@@ -1589,10 +1670,10 @@ function bubble(t){$('#bubble').innerHTML=R(t)}
 function nextFoe(){
   const id=B.foes[B.fi],boss=B.fi===B.foes.length-1,A=AREAS[B.ai];
   B.foe=id;B.boss=boss;B.mode=!boss&&B.fi%2===1?'shoot':'quiz';shootStop();B.emax=boss?(A.final?FINAL_HP:BOSS_HP):NORMAL_HP;B.ehp=B.emax;if(DEV.on&&DEV.one){B.emax=1;B.ehp=1}B.hintsLeft=(boss?3:2)+(B.power?1:0);
-  const f=$('#foe');f.classList.remove('down','enter','bossin');f.classList.toggle('king',boss&&!!A.final);f.classList.toggle('flip',FLIP_FOE.has(id));void f.offsetWidth;f.classList.add('enter');
+  const f=$('#foe');f.classList.remove('down','enter','bossin');f.classList.toggle('king',boss&&!!A.final);f.classList.toggle('kwhole',boss&&!!A.final&&id===311);f.classList.toggle('flip',FLIP_FOE.has(id));void f.offsetWidth;f.classList.add('enter');
   $('#foeImg').src=enemyImg(id);$('#foeName').innerHTML=R((boss?'👑 ':'')+ENEMY_NAMES[id]);
   drawHP();drawFoeRow();
-  if(boss){SE.drums();bgmPlay('boss');const st=$('#stage');const dk=document.createElement('div');dk.className='dark';st.appendChild(dk);setTimeout(()=>dk.remove(),1700);f.classList.add('bossin');setTimeout(()=>shake('big'),650);banner(R(A.final?`ジャングルの {王|おう} ${ENEMY_NAMES[id]}！`:`ボス ${ENEMY_NAMES[id]} が あらわれた！`));bubble(A.final?'さいごの たたかいだ！ {落|お}ち{着|つ}いて いこう！':'ボスだ！ ヒントは 3{回|かい} つかえるよ！')}
+  if(boss){SE.drums();bgmPlay('boss');const st=$('#stage');const dk=document.createElement('div');dk.className='dark';st.appendChild(dk);setTimeout(()=>dk.remove(),1700);f.classList.add('bossin');setTimeout(()=>shake('big'),650);banner(R(A.final?`${CUR?'{大海原|おおうなばら}の {王|おう}':'ジャングルの {王|おう}'} ${ENEMY_NAMES[id]}！`:`ボス ${ENEMY_NAMES[id]} が あらわれた！`));bubble(A.final?'さいごの たたかいだ！ {落|お}ち{着|つ}いて いこう！':'ボスだ！ ヒントは 3{回|かい} つかえるよ！')}
   else if(B.mode==='shoot'){banner(R('🎯 シューティングバトル！'));bubble('こたえの たまが とんでくるよ！ {正解|せいかい}を ねらって うちおとそう！')}
   else bubble(pick([`${ENEMY_NAMES[id]}が あらわれた！`,`やせいの ${ENEMY_NAMES[id]}だ！`,`${ENEMY_NAMES[id]}が しょうぶを いどんできた！`]));
   setTimeout(nextQ,boss?1700:B.mode==='shoot'?1400:500);
@@ -1833,12 +1914,12 @@ function areaClear(){
   const finishedKing=A.final&&!P.king;if(A.final)P.king=true;
   save();bgmPlay(null);SE.clear();shootStop();
   const lv=lvCheck();
-  overlay(`<div class="center"><h3 class="good" style="font-size:1.6rem">${R(A.final?'ジャガーに かった！':'エリア クリア！')}</h3>
+  overlay(`<div class="center"><h3 class="good" style="font-size:1.6rem">${R(A.final?`${ENEMY_NAMES[A.boss]}に かった！`:'エリア クリア！')}</h3>
     ${A.final?'':starsHTML(st)}
     <p>${R(`${B.correct}{問|もん} {正解|せいかい}　まちがい ${B.miss}{回|かい}`)}</p>
     <div class="thumbs">${B.captured.map(id=>`<img src="${enemyImg(id)}" alt="">`).join('')}</div>
     <p>${R(`けいけんち ＋${P.xp-B.xp0}`)}</p>${lv}
-    ${firstClear&&!A.final?`<p>${R(`のこり ${10-clearedCount()}つの エリアで {王者|おうじゃ}の {山|やま}が ひらくよ！`)}</p>`.replace('のこり 0つの エリアで {王者|おうじゃ}の {山|やま}が ひらくよ！','{王者|おうじゃ}の {山|やま}が ひらいた！'):''}
+    ${firstClear&&!A.final?`<p>${R(10-clearedCount()>0?`のこり ${10-clearedCount()}つの エリアで ${FINAL().name}が ひらくよ！`:`${FINAL().name}が ひらいた！`)}</p>`:''}
     <div class="row" style="justify-content:center"><button class="btn" id="bAgain">${R('もう{一度|いちど}')}</button><button class="btn main" id="bMap">${R(finishedKing||A.final?'つぎへ ▶':'マップへ ▶')}</button></div></div>`,true);
   $('#bAgain').onclick=()=>{SE.tap();startArea(ai)};
   $('#bMap').onclick=()=>{SE.tap();if(A.final)showEnding();else{B=null;showMap()}};
@@ -1870,14 +1951,19 @@ function pauseMenu(){
    ========================================================= */
 function showEnding(start){
   B=null;const n=nameR();
-  const pages=[
+  const pages=CUR?[
+    {bg:'sc-sea',imgs:[[HERO_IMG,'left:50%;transform:translateX(-50%);height:92%']],x:`${n}は {大海原|おおうなばら}の {王|おう} シロナガスクジラに かちました！ {山|やま}から {川|かわ}、そして {海|うみ}まで、みんなが ${n}の つよさを みとめました。`},
+    {bg:'sc-dusk',imgs:[[HERO_IMG,'left:-14%;bottom:4%;height:74%'],[WAO_IMG,'right:-6%;bottom:0;height:54%;transform:scaleX(-1);z-index:2']],x:`ワオ{君|くん}が かけよって きました。「${n}！ {山|やま}も {川|かわ}も {海|うみ}も こえたね！ きみは ほんとうに すごいよ！」`},
+    {bg:'sc-sea sc-cloud',imgs:[[HERO_IMG,'left:50%;transform:translateX(-50%);height:90%']],x:`シロナガスクジラが {大|おお}きく しおを ふきあげて、${n}を {見|み}おくって くれました。{海|うみ}の なかまたちも、みんな ともだちです。`},
+    {bg:'sc-home',imgs:[[WAO_IMG,'left:50%;transform:translateX(-50%);height:88%']],x:`おめでとう！ {山|やま}・{川|かわ}・{海|うみ}の だいぼうけん、クリア！ ずかんを {全部|ぜんぶ} うめたり、★3つを めざしたり、まだまだ ぼうけんは つづくよ！`}
+  ]:[
     {bg:'sc-jungle',imgs:[[HERO_IMG,'left:50%;transform:translateX(-50%);height:92%']],x:`${n}は ジャングルの {王|おう} ジャガーに かちました！ ジャングルじゅうの どうぶつたちが、あたらしい {王者|おうじゃ}の たんじょうを みとめました。`},
     {bg:'sc-dusk',imgs:[[HERO_IMG,'left:-14%;bottom:4%;height:74%'],[WAO_IMG,'right:-6%;bottom:0;height:54%;transform:scaleX(-1);z-index:2']],x:`{遠|とお}くから {見|み}まもっていた ワオ{君|くん}が かけよって きました。「${n}！ きみは もう、どこへ {行|い}っても だいじょうぶだね！」`},
     {bg:'sc-sky sc-cloud',imgs:[[HERO_IMG,'left:50%;transform:translateX(-50%);height:90%']],x:`${n}は {大|おお}きく つばさを ひろげて、{空|そら}へ まいあがりました。ジャングルの {王者|おうじゃ}として。そして、ワオ{君|くん}の {兄弟|きょうだい}として。`},
     {bg:'sc-home',imgs:[[WAO_IMG,'left:50%;transform:translateX(-50%);height:88%']],x:`おめでとう！ きみの {算数|さんすう}の {力|ちから}が ${n}を {王者|おうじゃ}に したんだ！ ずかんを {全部|ぜんぶ} うめたり、★3つを めざしたり、まだまだ ぼうけんは つづくよ！`}
   ];
   let i=start||0;const draw=()=>{const p=pages[i];screen(`<div class="swin-bg"><div class="panel story-grid swin"><div class="scene ${p.bg}">${p.imgs.map(([s,st])=>`<img src="${s}" alt="" style="${st}">`).join('')}</div><div>
-    <div class="story-title center">${i===0?'👑 ':''}${R(i===0?'ジャングルの {王者|おうじゃ}':'')}</div><div class="story-text">${R(p.x)}</div>
+    <div class="story-title center">${i===0?'👑 ':''}${R(i===0?(CUR?'{大海原|おおうなばら}の {王者|おうじゃ}':'ジャングルの {王者|おうじゃ}'):'')}</div><div class="story-text">${R(p.x)}</div>
     <div class="row" style="justify-content:flex-end"><button class="btn main" id="bN">${R(i<pages.length-1?'つぎへ ▶':'マップへ ▶')}</button></div></div></div></div>`);
     $('#bN').onclick=()=>{SE.tap();if(i<pages.length-1){i++;draw()}else showMap()}};
   bgmPlay('map');SE.clear();draw();
@@ -1891,10 +1977,10 @@ function showDex(back){
   const got=Object.keys(P.dex).length;
   screen(`<div class="panel fill"><div class="row" style="justify-content:space-between"><h2 style="margin:0">📖 ${R('なかま ずかん')}</h2><span class="chip">${got} / ${ALL_ENEMIES.length}</span><button class="btn main small" id="bBack">${R(back?'もどる ▶':'マップへ ▶')}</button></div>
     <div class="bar" style="margin-top:8px"><i style="width:${got/ALL_ENEMIES.length*100}%"></i></div>
-    <div class="scroll">${AREAS.map((A,ai)=>`<h3 style="margin:14px 0 0;color:#24502f">${A.icon} ${R(A.name)}</h3><div class="dex">${[...A.pool,A.boss].map(id=>{const k=P.dex[id];return `<button class="${k?'':'unk'}" data-id="${id}"><img src="${enemyImg(id)}" alt="" loading="lazy"><span>${k?R((id===A.boss?'👑':'')+ENEMY_NAMES[id]):'？？？'}</span></button>`}).join('')}</div>`).join('')}</div></div>`);
+    <div class="scroll">${[CUR,1-CUR].map(c=>`<h2 class="dexc">${COURSE_INFO[c].icon} ${R(COURSE_INFO[c].name)}　<small>${COURSES[c].reduce((n,A)=>n+[...A.pool,A.boss].filter(id=>P.dex[id]).length,0)} / ${COURSES[c].reduce((n,A)=>n+A.pool.length+1,0)}</small></h2>`+COURSES[c].map((A,ai)=>`<h3 style="margin:14px 0 0;color:#24502f">${A.icon} ${R(A.name)}</h3><div class="dex">${[...A.pool,A.boss].map(id=>{const k=P.dex[id];return `<button class="${k?'':'unk'}" data-id="${id}"><img src="${enemyImg(id)}" alt="" loading="lazy"><span>${k?R((id===A.boss?'👑':'')+ENEMY_NAMES[id]):'？？？'}</span></button>`}).join('')}</div>`).join('')).join('')}</div></div>`);
   document.querySelectorAll('.dex button').forEach(b=>b.onclick=()=>{const id=+b.dataset.id,k=P.dex[id];if(!k){toast(R('まだ であって いないよ'));return}SE.tap();
-    const ai=AREAS.findIndex(A=>A.pool.includes(id)||A.boss===id);
-    overlay(`<div class="capture"><h3 style="color:#24502f">${R(ENEMY_NAMES[id])}</h3><img src="${enemyImg(id)}" alt=""><p>${R(`すんでいる ところ：${AREAS[ai].name}`)}<br>${R(`かった {回数|かいすう}：${k}{回|かい}`)}</p><button class="btn main" onclick="closeOverlay()">${R('とじる')}</button></div>`,true)});
+    let HA=null;for(const L of COURSES){HA=L.find(A=>A.pool.includes(id)||A.boss===id);if(HA)break}
+    overlay(`<div class="capture"><h3 style="color:#24502f">${R(ENEMY_NAMES[id])}</h3><img src="${enemyImg(id)}" alt=""><p>${R(`すんでいる ところ：${HA.name}`)}<br>${R(`かった {回数|かいすう}：${k}{回|かい}`)}</p><button class="btn main" onclick="closeOverlay()">${R('とじる')}</button></div>`,true)});
   $('#bBack').onclick=()=>{SE.tap();(back||showMap)()};
 }
 
@@ -1907,10 +1993,10 @@ function showParent(){
   screen(`<div class="panel fill" data-noruby>
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">おうちの方へ　学習レポート</h2><button class="btn main small" id="sBack">タイトルへ</button></div>
     <div class="scroll">
-    <p style="font-size:.95rem">小学2年生の算数（学習指導要領の2年生の内容）を、10のエリアに分けて練習します。間違えた問題は同じバトル内で「リベンジ問題」として再出題され、苦手な単元は自動的に出題が増えます。正答率が高いエリアは難しい問題が増え、低いエリアはやさしい問題から出題します。記録はこの端末のブラウザに保存されます。</p>
+    <p style="font-size:.95rem">小学2年生の算数（学習指導要領の2年生の内容）を、10のエリアに分けて練習します。コースは「ジャングル」と「山・川・海」の2つで、どちらも同じ2年生の内容です（敵と景色がちがいます。マップの緑のボタンでいつでも切り替えられます）。間違えた問題は同じバトル内で「リベンジ問題」として再出題され、苦手な単元は自動的に出題が増えます。正答率が高いエリアは難しい問題が増え、低いエリアはやさしい問題から出題します。記録はこの端末のブラウザに保存されます。</p>
     <div class="row"><span class="chip">回答数 ${P.answered}</span><span class="chip">正答率 ${acc(P.correct,P.answered-P.correct)??'-'}%</span><span class="chip">学習日数 ${P.days.total}日</span><span class="chip">連続 ${P.days.streak}日</span></div>
     <h3 style="margin:14px 0 4px">エリア別の正答率</h3>
-    <table class="report">${AREAS.map((A,i)=>{const a=acc(P.area[i].r,P.area[i].w);return `<tr><td>${A.icon} ${plain(A.topic)}</td><td style="width:40%"><div class="bar"><i style="width:${a??0}%"></i></div></td><td style="white-space:nowrap">${a==null?'未学習':a+'%（'+(P.area[i].r+P.area[i].w)+'問）'}</td></tr>`}).join('')}</table>
+    <table class="report">${[0,1].map(c=>{const RC=courseRec(c);return `<tr><td colspan="3"><b>${COURSE_INFO[c].icon} ${plain(COURSE_INFO[c].name)}</b></td></tr>`+COURSES[c].map((A,i)=>{const a=acc(RC.area[i].r,RC.area[i].w);return `<tr><td>${A.icon} ${plain(A.topic)}</td><td style="width:40%"><div class="bar"><i style="width:${a??0}%"></i></div></td><td style="white-space:nowrap">${a==null?'未学習':a+'%（'+(RC.area[i].r+RC.area[i].w)+'問）'}</td></tr>`}).join('')}).join('')}</table>
     <h3 style="margin:14px 0 4px">つまずきやすい問題</h3>
     ${weak.length?`<ul>${weak.map(x=>`<li>${SKILL_LABEL[x.id]||x.id}（正答率 ${Math.round(x.a*100)}%・${x.n}問）</li>`).join('')}</ul>`:'<p style="font-size:.95rem">まだ目立った苦手はありません（3問以上解いて正答率75%未満の問題がここに表示されます）。</p>'}
     <h3 style="margin:14px 0 4px">設定</h3>
@@ -1934,7 +2020,7 @@ function showParent(){
    開発者モード（おうちの人へ → 🛠）。記録のコピーで動き、終了すると元に戻る
    ========================================================= */
 function devEnter(){if(!DEV.on){DEV.snap=JSON.stringify(P);DEV.on=true}devMenu()}
-function devExit(){if(DEV.on){try{P=Object.assign(newProfile(),JSON.parse(DEV.snap))}catch(e){}P.sound=true;P.bgm=true}DEV.on=false;DEV.skill=null;DEV.inv=DEV.one=DEV.shoot=false;B=null;shootStop();if(MG)MG.dead=true;showParent()}
+function devExit(){if(DEV.on){try{P=Object.assign(newProfile(),JSON.parse(DEV.snap))}catch(e){}P.sound=true;P.bgm=true;syncCourse()}DEV.on=false;DEV.skill=null;DEV.inv=DEV.one=DEV.shoot=false;B=null;shootStop();if(MG)MG.dead=true;showParent()}
 function devBadge(){let b=$('#devBadge');if(DEV.on){if(!b){b=document.createElement('button');b.id='devBadge';b.textContent='🛠 DEV';b.onclick=()=>{SE.tap();B=null;shootStop();closeOverlay();devMenu()};$('#box').appendChild(b)}}else if(b)b.remove()}
 function devGo(fn,ms){return ()=>{SE.tap();closeOverlay();B=null;shootStop();if(MG)MG.dead=true;fn()}}
 function devBattle(ai,fi,then,ms){startArea(ai,fi);if(then)setTimeout(()=>{if(B)then()},ms||900)}
@@ -1946,6 +2032,7 @@ function devMenu(){
   screen(`<div class="panel fill devp" data-noruby>
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">🛠 開発者モード</h2><span style="font-size:.85rem">記録は保存されません（終了で元に戻る）</span><button class="btn main small" data-a="exit">開発者モードを終わる</button></div>
     <div class="scroll">
+    <h3>コース</h3><div class="row">${tb('c0','🌴 ジャングル',CUR===0)}${tb('c1','🌊 山・川・海',CUR===1)}</div>
     <h3>設定</h3><div class="row">${tb('inv','無敵（ハートが減らない）',DEV.inv)}${tb('one','一撃（敵のHP1）',DEV.one)}${tb('fruit','くだもの＋10')}${tb('allclear','全エリアクリア状態')}${tb('alldex','図鑑を全部うめる')}${tb('fresh','はじめての状態')}</div>
     <h3>画面</h3>
     <div class="grp"><b>タイトル・おうち</b>${tb('title','タイトル')}${tb('parent','おうちの方へ')}${tb('rename','名前の変更')}${tb('dex','ずかん')}</div>
@@ -1966,11 +2053,12 @@ function devAct(a){
   const ri=n=>Math.floor(Math.random()*n);
   if(a==='exit')return devExit();
   if(a==='inv'){DEV.inv=!DEV.inv;return devMenu()}
+  if(a==='c0'||a==='c1'){setCourse(+a[1]);return devMenu()}
   if(a==='one'){DEV.one=!DEV.one;return devMenu()}
   if(a==='fruit'){P.fruit+=10;toast('くだもの '+P.fruit);return}
   if(a==='allclear'){for(let i=0;i<10;i++){P.cleared[i]=true;P.stars[i]=Math.max(1,P.stars[i])}P.finalOpenSeen=true;toast('全エリアクリア状態');return}
   if(a==='alldex'){ALL_ENEMIES.forEach(id=>P.dex[id]=P.dex[id]||1);toast('図鑑を全部うめた');return}
-  if(a==='fresh'){const keep=P;P=newProfile();P.sound=keep.sound;toast('はじめての状態（保存はされません）');return}
+  if(a==='fresh'){const keep=P;P=newProfile();P.sound=keep.sound;syncCourse();toast('はじめての状態（保存はされません）');return}
   if(a[0]==='t'&&a.length===2){DEV.tier=+a[1];return devMenu()}
   if(a==='shoot'){DEV.shoot=!DEV.shoot;return devMenu()}
   if(a==='kclear'){DEV.skill=null;return devMenu()}
