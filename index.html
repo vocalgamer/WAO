@@ -531,7 +531,7 @@ h2.dexc small{font-size:.8rem;opacity:.85}
    core：問題生成・データ（DOMに依存しない）
    ルビは {漢字|かんじ} の形で書き、R() で <ruby> に変換する
    ========================================================= */
-const VER='v16.3',VDATE='2026-12-25';
+const VER='v16.4',VDATE='2026-12-25';
 const rnd=n=>Math.floor(Math.random()*n),ri=(a,b)=>a+rnd(b-a+1),pick=a=>a[rnd(a.length)],chance=p=>Math.random()<p;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1190,7 +1190,7 @@ const enemyImg=id=>`${IMG}enemy_${String(id).padStart(3,'0')}.png`;
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const ALL_ENEMIES=Object.keys(ENEMY_NAMES).map(Number);
-const MAXHP=5,NORMAL_HP=5,/* v16.3 ザコ 3→5（1.5倍=4.5を切り上げ） */BOSS_HP=7,FINAL_HP=9;
+const MAXHP=5,NORMAL_HP=5,/* v16.3 ザコ 3→5（1.5倍=4.5を切り上げ） */BOSS_HP=9,FINAL_HP=11;/* v16.4 ボス 7→9・最終 9→11（1.25倍を四捨五入） */
 
 /* ---------- セーブ ---------- */
 const SAVE_KEY='wao_jungle_v11';
