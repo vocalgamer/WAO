@@ -353,6 +353,7 @@ ruby{ruby-position:over;ruby-align:center}rt{font-size:.5em;font-weight:700;lett
 .sbul{position:absolute;left:0;top:0;transform:translate(-50%,-50%);min-width:58px;height:54px;padding:0 12px;border-radius:999px;display:grid;place-items:center;font-weight:900;font-size:clamp(1.1rem,3.6cqw,1.45rem);line-height:1.6;white-space:nowrap;color:#3a1a00;background:radial-gradient(circle at 35% 30%,#ffffff,#ffeaa8 55%,#ffb84a);border:3px solid #d8641c;box-shadow:0 0 0 3px #fff6,0 0 16px #ff8a2a;z-index:5;pointer-events:none;will-change:transform}
 .sbul:after{content:"";position:absolute;right:-26px;top:50%;width:26px;height:10px;margin-top:-5px;border-radius:9px;background:linear-gradient(90deg,#ffb84a,transparent);opacity:.8}
 .sbul rt{font-size:.5em}
+.sbul .sbt{display:inline-block;white-space:nowrap;line-height:1.6}
 /* v14.3 オウギワシの弾＝ほのおの弾 */
 .fea{position:absolute;left:0;top:0;width:52px;height:34px;margin:-17px 0 0 -40px;border-radius:50%;background:radial-gradient(circle at 68% 50%,#fff 0 16%,#fff59a 28%,#ffc23a 48%,#ff6a1a 70%,#ff3a0000 100%);box-shadow:0 0 16px 5px #ff7a1a99,0 0 30px 10px #ff3a0040;z-index:6;pointer-events:none}
 .fea:before{content:"";position:absolute;right:52%;top:50%;width:78px;height:24px;margin-top:-12px;border-radius:50% 40% 40% 50%;background:linear-gradient(90deg,#ff2a0000,#ff4a14b0 45%,#ffa32ae0 85%,#ffd34a);filter:blur(2px);transform-origin:100% 50%;animation:fflick .11s infinite alternate}
@@ -530,7 +531,7 @@ h2.dexc small{font-size:.8rem;opacity:.85}
    core：問題生成・データ（DOMに依存しない）
    ルビは {漢字|かんじ} の形で書き、R() で <ruby> に変換する
    ========================================================= */
-const VER='v16.1',VDATE='2026-12-24';
+const VER='v16.2',VDATE='2026-12-25';
 const rnd=n=>Math.floor(Math.random()*n),ri=(a,b)=>a+rnd(b-a+1),pick=a=>a[rnd(a.length)],chance=p=>Math.random()<p;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1739,7 +1740,7 @@ function shootStart(q){
   const fr=rc(foe),sr=rc(st);
   const sx=fr.left-sr.left-10,sy=fr.top-sr.top+fr.height*.45;
   const hx=W*.13;
-  q.choices.forEach((c,i)=>{const el=document.createElement('div');el.className='sbul';el.innerHTML=R(c.l);st.appendChild(el);S.els.push(el);
+  q.choices.forEach((c,i)=>{const el=document.createElement('div');el.className='sbul';el.innerHTML='<span class="sbt">'+R(c.l)+'</span>';/* v16.2 ふりがな付きの文字が グリッドで縦に分かれないよう 1つの span に入れる */st.appendChild(el);S.els.push(el);
     S.buls.push({k:c.k,el,x:sx,y:sy,ly:lanes[i],t:-i*.25,ph:Math.random()*6.28,v:(sx-hx)/T,sx,sy})});
   const local=e=>e.clientY/SCALE-rc(st).top;
   const pd=e=>{if(S.dead||B.lock||$('#ov'))return;if(e.target.closest('button'))return;e.preventDefault();S.ty=Math.max(H*.08,Math.min(H*.92,local(e)));S.pend=true};
