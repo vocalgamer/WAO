@@ -507,6 +507,58 @@ h2.dexc small{font-size:.8rem;opacity:.85}
 .stage.st-deep .srays{opacity:.3}
 .sc-sea{background:linear-gradient(#5fb2ff,#bfe3ff 55%,#3aa0d8 56%,#1d5fa0)}
 .sc-sea:before{content:"🌊🐋🌊🐬🌊";position:absolute;left:0;right:0;bottom:2%;font-size:3rem;opacity:.6;text-align:center;white-space:nowrap}
+/* ===== v16.5 必殺技 ===== */
+/* 主人公：かいしんの いちげき／ひっさつ「ひのとり ダイブ」 */
+.cutin.fire .band{background:linear-gradient(90deg,#3a0a00,#d2420c 50%,#3a0a00);box-shadow:0 0 0 4px #ffd34a,0 0 30px #000}
+.cutin.fire img{filter:drop-shadow(0 0 10px #ffb02a) drop-shadow(0 0 22px #ff4a00) saturate(1.3)}
+.phx{position:absolute;left:0;top:0;z-index:8;pointer-events:none;will-change:transform}
+.phx img{display:block;height:100%;width:auto;position:relative;z-index:2;filter:drop-shadow(0 0 8px #fff2a0) drop-shadow(0 0 18px #ff8a1a) drop-shadow(0 0 30px #ff3a00) sepia(.35) saturate(1.8) hue-rotate(-12deg) brightness(1.08)}
+.phx .aura{position:absolute;left:-35%;top:-30%;width:170%;height:160%;border-radius:50%;z-index:1;background:radial-gradient(closest-side,#fff7c0 0,#ffc23a 30%,#ff6a10 58%,#ff3a0000 100%);opacity:.85;animation:aura .18s ease-in-out infinite alternate}
+.phx .wing{position:absolute;z-index:1;top:-10%;width:95%;height:70%;background:radial-gradient(ellipse at 100% 100%,#fff3a0 0,#ffb02a 30%,#ff5a10 60%,#ff3a0000 75%);border-radius:100% 0 60% 0;opacity:.9;animation:wing .22s ease-in-out infinite alternate}
+.phx .wing.l{left:-55%;transform-origin:100% 100%}.phx .wing.r{right:-55%;transform:scaleX(-1);transform-origin:0 100%}
+@keyframes aura{0%{transform:scale(.94)}100%{transform:scale(1.06)}}
+@keyframes wing{0%{transform:rotate(14deg)}100%{transform:rotate(-12deg)}}
+.phx .wing.r{animation-name:wingR}@keyframes wingR{0%{transform:scaleX(-1) rotate(14deg)}100%{transform:scaleX(-1) rotate(-12deg)}}
+.fireboom{position:absolute;width:40px;height:40px;border-radius:50%;transform:translate(-50%,-50%);z-index:7;pointer-events:none;background:radial-gradient(circle,#fffbe0 0,#ffd24a 25%,#ff7a1a 50%,#ff3a0055 70%,transparent 72%);animation:fireboom .8s ease-out forwards}
+@keyframes fireboom{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}55%{opacity:1}100%{transform:translate(-50%,-50%) scale(9);opacity:0}}
+.firering{position:absolute;width:60px;height:60px;border-radius:50%;transform:translate(-50%,-50%);z-index:7;pointer-events:none;border:6px solid #ffcf4a;box-shadow:0 0 18px #ff7a1a,inset 0 0 14px #ff7a1a;animation:firering .7s ease-out forwards}
+@keyframes firering{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(-50%,-50%) scale(6);opacity:0}}
+.ftrail{position:absolute;width:44px;height:44px;border-radius:50%;transform:translate(-50%,-50%);z-index:7;pointer-events:none;background:radial-gradient(circle,#fff6c0 0,#ffb42a 35%,#ff5a10 65%,#ff3a0000 100%);animation:ftrail .55s ease-out forwards}
+@keyframes ftrail{0%{transform:translate(-50%,-50%) scale(1.1);opacity:.95}100%{transform:translate(-50%,calc(-50% - 26px)) scale(.2);opacity:0}}
+/* 敵：つうこんの いちげき（場所ごと） */
+.cutin.foecut .band{background:linear-gradient(90deg,#2a0008,#a0121e 50%,#2a0008);transform:skewY(8deg);animation-name:bandR}
+@keyframes bandR{0%{transform:skewY(8deg) scaleY(0)}12%{transform:skewY(8deg) scaleY(1)}85%{opacity:1}100%{opacity:0;transform:skewY(8deg) scaleY(1)}}
+.cutin.foecut img{left:auto;right:2%;filter:drop-shadow(0 0 14px #ff6a6a);animation-name:cutimgR}
+@keyframes cutimgR{0%{transform:translateX(70%);opacity:0}18%{transform:none;opacity:1}80%{transform:translateX(-5%);opacity:1}100%{transform:translateX(-70%);opacity:0}}
+.cutin.foecut .ct{right:auto;left:4%;text-align:left;color:#fff;text-shadow:0 3px 0 #4a0010,0 0 12px #000;animation-name:cuttextR}
+@keyframes cuttextR{0%{transform:translateX(-40%) scale(1.4);opacity:0}22%{transform:none;opacity:1}85%{opacity:1}100%{opacity:0}}
+.efx{position:absolute;pointer-events:none;z-index:7}
+/* ジャングル：はっぱの あらし */
+.efx.lf{font-size:28px;line-height:1;transform:translate(-50%,-50%);animation:lf .9s ease-in forwards}
+@keyframes lf{0%{transform:translate(-50%,-50%) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot));opacity:.9}}
+.efx.vine{width:170px;height:170px;border-radius:50%;border:10px solid transparent;border-top-color:#3fa83a;border-left-color:#2a7a2a;transform:translate(-50%,-50%) rotate(var(--a));filter:drop-shadow(0 0 4px #b7ff8a);animation:vine .45s ease-out forwards}
+@keyframes vine{0%{transform:translate(-50%,-50%) rotate(var(--a)) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(-50%,-50%) rotate(calc(var(--a) + 160deg)) scale(1.1);opacity:0}}
+/* 山：いわ おとし */
+.efx.rock{width:var(--s);height:var(--s);transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#c9bba5,#8a7a62 55%,#4f4434);clip-path:polygon(20% 5%,70% 0,100% 35%,90% 85%,45% 100%,5% 75%,0 30%);animation:rock .55s cubic-bezier(.55,0,1,.6) forwards}
+@keyframes rock{0%{transform:translate(-50%,calc(-50% - var(--h))) rotate(0)}100%{transform:translate(-50%,-50%) rotate(var(--rot))}}
+.efx.dust{width:90px;height:44px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(#e8dcc0cc,#bfae8a55 60%,transparent 70%);animation:dust .7s ease-out forwards}
+@keyframes dust{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
+/* 川：げきりゅう */
+.efx.torrent{left:0;right:0;height:46%;transform:translateY(-50%);background:linear-gradient(90deg,transparent,#9fe0ff 8%,#2f8fd0 30%,#1a5fa0 60%,#7fd0ff 92%,transparent);border-radius:50%/40%;box-shadow:0 0 0 4px #e8f8ff99;animation:torrent .9s ease-in forwards}
+.efx.torrent:before{content:"";position:absolute;inset:8% 0;background:repeating-linear-gradient(100deg,transparent 0 30px,#ffffff66 30px 38px);border-radius:inherit}
+@keyframes torrent{0%{transform:translate(110%,-50%) scaleY(.6);opacity:.2}25%{opacity:1}100%{transform:translate(-110%,-50%) scaleY(1.1);opacity:.85}}
+.efx.drop{font-size:22px;line-height:1;transform:translate(-50%,-50%);animation:pt .8s ease-out forwards}
+/* 海：だいつなみ */
+.efx.tsunami{right:-10%;bottom:-10%;width:90%;height:130%;background:linear-gradient(160deg,#e8f8ff 0,#7fd0ff 12%,#2f8fd0 35%,#123f7a 80%);border-radius:100% 0 0 0/90% 0 0 0;box-shadow:inset 18px 18px 0 -6px #ffffffcc;transform-origin:100% 100%;animation:tsunami 1s cubic-bezier(.4,0,.6,1) forwards}
+@keyframes tsunami{0%{transform:translateX(30%) scale(.3);opacity:.6}45%{transform:translateX(-10%) scale(1);opacity:1}100%{transform:translateX(-80%) scale(1.05) rotate(-8deg);opacity:0}}
+.efx.bub{width:var(--s);height:var(--s);border-radius:50%;transform:translate(-50%,-50%);border:2px solid #e8f8ffcc;background:radial-gradient(circle at 30% 30%,#ffffffaa,#9fe0ff22 60%);animation:bub .9s ease-out forwards}
+@keyframes bub{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% - 120px)) scale(1);opacity:0}}
+/* その他：たつまき */
+.efx.tornado{width:150px;height:230px;transform:translate(-50%,-80%);animation:tornado 1s ease-in-out forwards}
+.efx.tornado i{position:absolute;left:50%;height:28px;border-radius:50%;border:8px solid #f3e6bc;border-left-color:#a8956a66;box-shadow:0 0 8px #fff8,inset 0 0 6px #8a7a4a88;transform:translateX(-50%);animation:tspin .25s linear infinite}
+@keyframes tspin{0%{transform:translateX(-50%) rotate(0)}100%{transform:translateX(-50%) rotate(360deg)}}
+@keyframes tornado{0%{transform:translate(calc(-50% + var(--dx)),-80%) scale(.5);opacity:0}25%{opacity:1}75%{transform:translate(-50%,-80%) scale(1);opacity:1}100%{transform:translate(-50%,-80%) scale(1.2);opacity:0}}
+.efx.sand{width:8px;height:8px;border-radius:50%;background:#d8c08a;transform:translate(-50%,-50%);animation:pt 1s ease-out forwards}
 </style>
 </head>
 <body>
@@ -531,7 +583,7 @@ h2.dexc small{font-size:.8rem;opacity:.85}
    core：問題生成・データ（DOMに依存しない）
    ルビは {漢字|かんじ} の形で書き、R() で <ruby> に変換する
    ========================================================= */
-const VER='v16.4',VDATE='2026-12-25';
+const VER='v16.5',VDATE='2026-12-26';
 const rnd=n=>Math.floor(Math.random()*n),ri=(a,b)=>a+rnd(b-a+1),pick=a=>a[rnd(a.length)],chance=p=>Math.random()<p;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1180,6 +1232,24 @@ if(typeof module!=='undefined')module.exports={G,AREAS,AREAS2,COURSES,ENEMY_NAME
 
 <script>
 'use strict';
+/* v16.5 古いタブレット・スマホ対応：cqw/cqh（コンテナ単位）・aspect-ratio・inset が使えないブラウザでは
+   CSS を書きかえて同じ見た目にする（?nocq で強制テスト）。fitBox が --cqw/--cqh に #box の大きさを入れる */
+const CQ_POLY=!(window.CSS&&CSS.supports&&CSS.supports('width','1cqw'))||/[?&]nocq\b/.test(location.search);
+const AR_POLY=!(window.CSS&&CSS.supports&&CSS.supports('aspect-ratio','1/1'))||/[?&]nocq\b/.test(location.search);
+const INSET_POLY=!(window.CSS&&CSS.supports&&CSS.supports('inset','0'))||/[?&]nocq\b/.test(location.search);
+if(CQ_POLY||INSET_POLY){
+  const ins=v=>{const p=v.trim().split(/\s+/),[a,b=a,c=a,d=b]=p;return `top:${a};right:${b};bottom:${c};left:${d}`};
+  for(const s of document.querySelectorAll('style')){let c=s.textContent;
+    if(CQ_POLY)c=c.replace(/(-?\d*\.?\d+)cq(w|h)\b/g,'calc($1 * var(--cq$2))').replace(/@container\s*\([^)]*\)\s*\{/g,'@media (max-width:1px){');
+    if(INSET_POLY)c=c.replace(/([{;\s])inset:([^;}]+)/g,(m,pre,v)=>pre+ins(v));
+    s.textContent=c}
+  if(AR_POLY){const st=document.createElement('style');st.textContent=
+    '.timg{height:min(calc(100 * var(--cqh)),calc(100 * var(--cqw) * 941 / 1672))}';document.head.appendChild(st)}
+}
+/* aspect-ratio が使えないとき：高さから幅を計算して入れる（ストーリー絵・マップ） */
+function arFix(){if(!AR_POLY)return;
+  document.querySelectorAll('.sb[data-ar]').forEach(e=>{e.style.width='';const h=e.offsetHeight;if(h)e.style.width=Math.min(e.parentElement.clientWidth||1e4,h*+e.dataset.ar)+'px'});
+  document.querySelectorAll('.map').forEach(e=>{const pw=e.parentElement.clientWidth;if(e.closest('.mapscr')){e.style.width='';const h=e.offsetHeight;if(h)e.style.width=(h*.8)+'px'}else{const w=Math.min(720,pw||720);e.style.height=(w*1.25)+'px'}})}
 /* =========================================================
    UI・ゲーム進行
    ========================================================= */
@@ -1211,7 +1281,7 @@ syncCourse();
 /* 敵の画像が まだ ない（コース2）ときは、絵文字の 絵で 代わりに 見せる */
 function foePH(id){const e=EMOJI2[id]||'❓';return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><text x="256" y="290" font-size="340" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">${e}</text></svg>`)}
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&!t.dataset.ph){const m=(t.getAttribute('src')||'').match(/enemy_(\d+)\.png/);if(m){t.dataset.ph='1';t.src=foePH(+m[1])}}},true);
-var DEV={on:false,snap:null,inv:false,one:false,skill:null,tier:2,shoot:false};
+var DEV={on:false,snap:null,inv:false,one:false,kai:false,tsu:false,skill:null,tier:2,shoot:false};
 const save=()=>{if(DEV.on)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(P))}catch(e){}};
 const NAME=()=>esc(P.name||'オウギ');
 const nameR=()=>(P.name||'オウギ').replace(/[{}|<>]/g,'');
@@ -1326,13 +1396,14 @@ function toast(html){const t=document.createElement('div');t.className='toast';t
 /* 論理画面（高さ600・横960〜1400）を端末の画面に合わせて拡大縮小する。全画面でもそうでなくても必ず収まる */
 let SCALE=1;
 function rc(el){const r=el.getBoundingClientRect(),k=SCALE||1;return {left:r.left/k,top:r.top/k,right:r.right/k,bottom:r.bottom/k,width:r.width/k,height:r.height/k}}
-function fitBox(){const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&matchMedia('(pointer:coarse)').matches&&$('#box').style.width)return;const vw=innerWidth,vh=innerHeight,H=600;let W=Math.round(H*vw/Math.max(1,vh));W=Math.max(960,Math.min(1400,W));SCALE=Math.min(vw/W,vh/H);const b=$('#box');b.style.width=W+'px';b.style.height=H+'px';b.style.transform=`scale(${SCALE})`;fitAll()}
+function fitBox(){const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&matchMedia('(pointer:coarse)').matches&&$('#box').style.width)return;const vw=innerWidth,vh=innerHeight,H=600;let W=Math.round(H*vw/Math.max(1,vh));W=Math.max(960,Math.min(1400,W));SCALE=Math.min(vw/W,vh/H);const b=$('#box');b.style.width=W+'px';b.style.height=H+'px';b.style.transform=`scale(${SCALE})`;if(CQ_POLY){b.style.setProperty('--cqw',(W/100)+'px');b.style.setProperty('--cqh',(H/100)+'px')}fitAll()}
 /* はみ出しチェック：はみ出していたら中身を少しずつ小さくする（zoom） */
 function shrinkFit(box,target,min){if(!box||!target)return;target.style.zoom='';let z=1;while(box.scrollHeight>box.clientHeight+1&&z>(min||.5)){z=+(z-.06).toFixed(2);target.style.zoom=z}}
 function fitAll(){
   const ov=$('#ov');if(ov){const sh=ov.querySelector('.sheet');shrinkFit(sh,sh&&sh.firstElementChild,.5)}
   const br=$('.bt-r');if(br){shrinkFit(br,br.querySelector('.qpanel'),.6);if(br.scrollHeight>br.clientHeight+1)shrinkFit(br,br.querySelector('.bt-r-in'),.55)}
   else if(app.firstElementChild&&!app.querySelector('.scroll'))shrinkFit(app,app.firstElementChild,.5);
+  arFix();
 }
 const ROT=window.matchMedia?matchMedia('(orientation:portrait) and (pointer:coarse)'):{matches:false};
 const canFull=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
@@ -1401,7 +1472,7 @@ function storyPages(){const n=nameR();return [
 /* owlish_storyboard.png（1536×1024・5場面）から各場面を切り出して表示 */
 const SB_W=1536,SB_H=1024,SB_PANELS=[[6,270],[284,506],[518,807],[819,1100],[1111,1530]],SB_Y=[8,1016];
 function storyArt(i){const [x0,x1]=SB_PANELS[i],w=x1-x0,h=SB_Y[1]-SB_Y[0];
-  return `<div class="sb" style="aspect-ratio:${w}/${h}"><img src="owlish_storyboard.png" alt="" style="width:${f1(SB_W/w*100)}%;height:${f1(SB_H/h*100)}%;left:${f1(-x0/w*100)}%;top:${f1(-SB_Y[0]/h*100)}%"></div>`}
+  return `<div class="sb" data-ar="${(w/h).toFixed(4)}" style="aspect-ratio:${w}/${h}"><img src="owlish_storyboard.png" alt="" style="width:${f1(SB_W/w*100)}%;height:${f1(SB_H/h*100)}%;left:${f1(-x0/w*100)}%;top:${f1(-SB_Y[0]/h*100)}%"></div>`}
 function showStory(first,start){
   let i=start||0;bgmPlay('map');
   const list=()=>storyPages().filter(p=>first||!p.name);
@@ -1822,13 +1893,15 @@ function onAnswer(k,btn){
   recordSkill(q,ok,false);
   if(ok){
     B.correct++;B.combo++;SE.ok();
-    let dmg=1,tag='',sp=false;
+    let dmg=1,tag='',sp=false,kai=false;
     if(!B.hinted&&dt<=B.fastT){dmg=2;tag='はやわざ！'}
     if(B.combo>=5){dmg=3;tag='ひっさつ！';sp=true;B.combo=0}
+    /* v16.5 かいしんの いちげき：正解のたびに 8％＋れんぞく1回ごとに3％（さいだい25％）で 火の鳥ダイブ（3ダメージ） */
+    else if((DEV.on&&DEV.kai)||Math.random()<Math.min(.25,.08+.03*B.combo)){dmg=3;sp=true;kai=true}
     drawCombo();
     if(B.combo>=2){const [hx,hy]=stageXY($('#hero'),.1);addFx('pop combo',hx,hy,R(`${B.combo}れんぞく！`),1100)}
     bubble(q.revenge?'リベンジ せいこう！ すごい！':pick(['ナイス！','その ちょうし！','いいぞ！','さすが！','やったね！','かんぺき！']));
-    setTimeout(()=>heroAttack(dmg,tag,sp),280);
+    setTimeout(()=>heroAttack(dmg,tag,sp,kai),280);
   }else{
     B.combo=0;B.miss++;drawCombo();SE.ng();
     B.review.push({q,at:B.qn+2});
@@ -1844,8 +1917,8 @@ function stageXY(el,fy){const st=$('#stage'),r=rc(el.querySelector('img')||el),s
 function addFx(cls,x,y,html,life,vars){const st=$('#stage');if(!st)return null;const d=document.createElement('div');d.className=cls;if(html)d.innerHTML=html;d.style.left=x+'px';d.style.top=y+'px';if(vars)for(const k in vars)d.style.setProperty(k,vars[k]);st.appendChild(d);setTimeout(()=>d.remove(),life||900);return d}
 function burst(x,y,n,kinds,spread){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,r=(spread||90)*(.45+Math.random()*.8),k=pick(kinds);addFx('pt '+k,x,y,k==='leaf'?'🍃':k==='star'?'✦':'',950,{'--dx':f1(Math.cos(a)*r)+'px','--dy':f1(Math.sin(a)*r+25)+'px','--rot':Math.round(Math.random()*720-360)+'deg'})}}
 function shake(kind){const st=$('#stage');if(!st)return;st.classList.remove('shake','shakeB');void st.offsetWidth;st.classList.add(kind==='big'?'shakeB':'shake')}
-function heroAttack(dmg,tag,sp){
-  if(sp)return special(dmg);
+function heroAttack(dmg,tag,sp,kai){
+  if(sp)return phoenix(dmg,kai);
   const hero=$('#hero'),foe=$('#foe'),st=$('#stage');SE.whoosh();
   st.classList.remove('zoom');void st.offsetWidth;st.classList.add('zoom');
   hero.style.setProperty('--tx',tx(hero,foe)+'px');hero.classList.remove('atk');void hero.offsetWidth;hero.classList.add('atk');
@@ -1875,7 +1948,57 @@ function special(dmg){
     setTimeout(()=>impact(dmg,'',true,1050),650);
   },1050);
 }
+/* ---------- v16.5 必殺技 ---------- */
+/* 主人公：火の鳥になって 真上へ とびあがり、ななめ下の 敵へ つっこむ「ひのとり ダイブ」 */
+function phoenix(dmg,kai){
+  const st=$('#stage'),hero=$('#hero');if(!st||!hero)return impact(dmg,'',true);SE.sp();
+  const c=document.createElement('div');c.className='cutin fire';c.innerHTML=`<div class="band"></div><img src="${HERO_IMG}" alt=""><div class="ct">${R(kai?'かいしんの いちげき！':'ひっさつ！')}<br>${R('ひのとり ダイブ！')}</div>`;st.appendChild(c);setTimeout(()=>c.remove(),1200);
+  setTimeout(()=>{if(!B||!document.body.contains(st))return;
+    const himg=hero.querySelector('img')||hero,[hx,hy]=stageXY(hero,.5),[fx,fy]=stageXY($('#foe'),.5),H=st.clientHeight,hh=Math.min(H*.42,(rc(himg).height||H*.4)*.8);
+    const p=document.createElement('div');p.className='phx';p.style.height=hh+'px';p.innerHTML=`<div class="wing l"></div><div class="wing r"></div><div class="aura"></div><img src="${HERO_IMG}" alt="">`;st.appendChild(p);
+    const pw=p.offsetWidth||hh;hero.style.visibility='hidden';SE.whoosh();
+    const topY=hh*.42,sx=hx+(fx-hx)*.12,ang=Math.atan2(fy-topY,fx-sx)*180/Math.PI;
+    const T1=.42,T2=.58,T3=.9,t0=performance.now();let n=0;
+    const place=(x,y,r,s)=>{p.style.transform=`translate(${x-pw/2}px,${y-hh/2}px) rotate(${r}deg) scale(${s})`};
+    place(hx,hy,0,1);
+    const iv=setInterval(()=>{const t=(performance.now()-t0)/1000;if(!B||!document.body.contains(p)){clearInterval(iv);p.remove();hero.style.visibility='';return}
+      let x,y,r,s=1.15;
+      if(t<T1){const k=t/T1,e=k*k;x=hx;y=hy+(topY-hy)*e;r=-70*Math.min(1,k*3);s=1+.1*k}        // まっすぐ 上へ
+      else if(t<T2){x=sx;y=topY;r=ang;s=1.1}                                                       // 画面の上で ねらいを さだめる
+      else{const k=Math.min(1,(t-T2)/(T3-T2)),e=k*k;x=sx+(fx-sx)*e;y=topY+(fy-topY)*e;r=ang;s=1.1+.1*k} // ななめ下へ つっこむ
+      place(x,y,r,s);n++;if(t<T3&&!(t>=T1&&t<T2))for(let j=0;j<2;j++)addFx('ftrail',x+(Math.random()-.5)*pw*.45,y+(Math.random()-.5)*hh*.35,'',600,{'width':'','height':''});
+      if(t>=T3){clearInterval(iv);p.remove();
+        addFx('fireboom',fx,fy,'',820);addFx('firering',fx,fy,'',720);setTimeout(()=>addFx('firering',fx,fy,'',720),120);burst(fx,fy,26,['flame','spark','star'],170);SE.boom();
+        setTimeout(()=>{hero.style.visibility='';hero.classList.remove('atk');void hero.offsetWidth},500);
+        impact(dmg,'',true,1150)}},16);
+  },1050);
+}
+/* 敵：つうこんの いちげき。場所（ジャングル・山・川・海・その他）ごとに ちがう技 */
+const ENEMY_SP={jungle:'はっぱの あらし！',mountain:'いわ おとし！',river:'げきりゅう アタック！',sea:'だいつなみ！',wind:'たつまき アタック！'};
+function fxTheme(A){if(A.st)return A.st==='field'?'wind':(A.st==='mtn'||A.st==='snow')?'mountain':A.st==='water'?'river':'sea';const n=A.name;return /川|滝/.test(n)?'river':/山|谷/.test(n)?'mountain':/遺跡|神殿/.test(n)?'wind':'jungle'}
+function foeSpecial(th){
+  const st=$('#stage'),hero=$('#hero'),foe=$('#foe');SE.sp();
+  const fimg=($('#foeImg')||{}).src||'';
+  const c=document.createElement('div');c.className='cutin foecut';c.innerHTML=`<div class="band"></div><img src="${fimg}" alt=""${FLIP_FOE.has(B.foe)?' style="transform:scaleX(-1)"':''}><div class="ct">${R('つうこんの いちげき！')}<br>${R(ENEMY_SP[th]||'')}</div>`;st.appendChild(c);setTimeout(()=>c.remove(),1200);
+  setTimeout(()=>{if(!B||!document.body.contains(st))return;
+    const [x,y]=stageXY(hero,.5),[fx,fy]=stageXY(foe,.5),W=st.clientWidth,H=st.clientHeight;SE.whoosh();
+    foe.style.setProperty('--tx',tx(foe,hero)*.35+'px');foe.classList.remove('atk');void foe.offsetWidth;foe.classList.add('atk');
+    const E=(cls,ex,ey,html,life,vars)=>addFx('efx '+cls,ex,ey,html,life,vars);
+    if(th==='jungle'){for(let i=0;i<22;i++)setTimeout(()=>{const sy=H*(.1+Math.random()*.8);E('lf',W+20,sy,pick(['🍃','🍂','🍃']),950,{'--dx':(x-W-20+(Math.random()-.5)*120)+'px','--dy':(y-sy+(Math.random()-.5)*90)+'px','--rot':Math.round(Math.random()*900-450)+'deg'})},i*30);
+      [-40,60,170].forEach((a,i)=>setTimeout(()=>{E('vine',x,y,'',480,{'--a':a+'deg'});SE.hit()},420+i*110))}
+    else if(th==='mountain'){for(let i=0;i<8;i++)setTimeout(()=>{const rx=x+(Math.random()-.5)*W*.22,ry=y+(Math.random()-.3)*H*.25,s=26+Math.random()*30;E('rock',rx,ry,'',700,{'--s':s+'px','--h':(ry+60)+'px','--rot':Math.round(Math.random()*360)+'deg'});setTimeout(()=>{E('dust',rx,ry+s*.4,'',700);shake('')},540)},i*85)}
+    else if(th==='river'){E('torrent',0,y,'',920);setTimeout(()=>{for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,r=50+Math.random()*80;E('drop',x,y,'💧',800,{'--dx':Math.cos(a)*r+'px','--dy':Math.sin(a)*r+'px','--rot':'0deg'})}},450)}
+    else if(th==='sea'){const ts=E('tsunami',0,0,'',1020);if(ts){ts.style.left='';ts.style.top=''}setTimeout(()=>{for(let i=0;i<16;i++)E('bub',x+(Math.random()-.5)*160,y+(Math.random()-.2)*80,'',900,{'--s':(10+Math.random()*22)+'px','--dx':((Math.random()-.5)*60)+'px'})},420)}
+    else{const tn=E('tornado',x,y+H*.25,'',1020,{'--dx':(fx-x)+'px'});if(tn){for(let i=0;i<7;i++){const ii=document.createElement('i');ii.style.top=(i*30)+'px';ii.style.width=(150-i*18)+'px';ii.style.animationDuration=(.18+i*.03)+'s';tn.appendChild(ii)}}
+      setTimeout(()=>{for(let i=0;i<20;i++){const a=Math.random()*Math.PI*2,r=40+Math.random()*90;E('sand',x,y,'',1000,{'--dx':Math.cos(a)*r+'px','--dy':Math.sin(a)*r+'px','--rot':'0deg'})}},400)}
+    setTimeout(()=>{if(!B)return;B.hp=Math.max(0,B.hp-2);drawHearts();hero.classList.remove('hurt');void hero.offsetWidth;hero.classList.add('hurt');SE.hurt();setTimeout(SE.hurt,140);
+      addFx('vign',0,0,'',700);shake('big');burst(x,y,12,['feather'],90);addFx('pop dmg hurtp',x,y-20,'−❤️❤️',1200);
+      setTimeout(()=>showExplain(B.q),900)},720);
+  },1050);
+}
 function foeAttack(){
+  /* v16.5 つうこんの いちげき：まちがえたとき ザコ10％・ボス20％・さいごのボス25％。ハートが3つ以上 あるときだけ（いっきに 0には しない）。ハート2つ へる */
+  {const A=AREAS[B.ai],pr=B.boss?(A.final?.25:.2):.1;if(B.hp>=3&&!(DEV.on&&DEV.inv)&&((DEV.on&&DEV.tsu)||Math.random()<pr))return foeSpecial(fxTheme(A))}
   const hero=$('#hero'),foe=$('#foe');SE.whoosh();
   foe.style.setProperty('--tx',tx(foe,hero)+'px');foe.classList.remove('atk');void foe.offsetWidth;foe.classList.add('atk');
   setTimeout(()=>{if(!B)return;const [x,y]=stageXY(hero,.5);if(!(DEV.on&&DEV.inv))B.hp--;drawHearts();hero.classList.remove('hurt');void hero.offsetWidth;hero.classList.add('hurt');SE.hurt();
@@ -1995,9 +2118,9 @@ function showParent(){
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">おうちの方へ　学習レポート</h2><button class="btn main small" id="sBack">タイトルへ</button></div>
     <div class="scroll">
     <p style="font-size:.95rem">小学2年生の算数（学習指導要領の2年生の内容）を、10のエリアに分けて練習します。コースは「ジャングル」と「山・川・海」の2つで、どちらも同じ2年生の内容です（敵と景色がちがいます。マップの緑のボタンでいつでも切り替えられます）。間違えた問題は同じバトル内で「リベンジ問題」として再出題され、苦手な単元は自動的に出題が増えます。正答率が高いエリアは難しい問題が増え、低いエリアはやさしい問題から出題します。記録はこの端末のブラウザに保存されます。</p>
-    <div class="row"><span class="chip">回答数 ${P.answered}</span><span class="chip">正答率 ${acc(P.correct,P.answered-P.correct)??'-'}%</span><span class="chip">学習日数 ${P.days.total}日</span><span class="chip">連続 ${P.days.streak}日</span></div>
+    <div class="row"><span class="chip">回答数 ${P.answered}</span><span class="chip">正答率 ${(v=>v==null?'-':v)(acc(P.correct,P.answered-P.correct))}%</span><span class="chip">学習日数 ${P.days.total}日</span><span class="chip">連続 ${P.days.streak}日</span></div>
     <h3 style="margin:14px 0 4px">エリア別の正答率</h3>
-    <table class="report">${[0,1].map(c=>{const RC=courseRec(c);return `<tr><td colspan="3"><b>${COURSE_INFO[c].icon} ${plain(COURSE_INFO[c].name)}</b></td></tr>`+COURSES[c].map((A,i)=>{const a=acc(RC.area[i].r,RC.area[i].w);return `<tr><td>${A.icon} ${plain(A.topic)}</td><td style="width:40%"><div class="bar"><i style="width:${a??0}%"></i></div></td><td style="white-space:nowrap">${a==null?'未学習':a+'%（'+(RC.area[i].r+RC.area[i].w)+'問）'}</td></tr>`}).join('')}).join('')}</table>
+    <table class="report">${[0,1].map(c=>{const RC=courseRec(c);return `<tr><td colspan="3"><b>${COURSE_INFO[c].icon} ${plain(COURSE_INFO[c].name)}</b></td></tr>`+COURSES[c].map((A,i)=>{const a=acc(RC.area[i].r,RC.area[i].w);return `<tr><td>${A.icon} ${plain(A.topic)}</td><td style="width:40%"><div class="bar"><i style="width:${a==null?0:a}%"></i></div></td><td style="white-space:nowrap">${a==null?'未学習':a+'%（'+(RC.area[i].r+RC.area[i].w)+'問）'}</td></tr>`}).join('')}).join('')}</table>
     <h3 style="margin:14px 0 4px">つまずきやすい問題</h3>
     ${weak.length?`<ul>${weak.map(x=>`<li>${SKILL_LABEL[x.id]||x.id}（正答率 ${Math.round(x.a*100)}%・${x.n}問）</li>`).join('')}</ul>`:'<p style="font-size:.95rem">まだ目立った苦手はありません（3問以上解いて正答率75%未満の問題がここに表示されます）。</p>'}
     <h3 style="margin:14px 0 4px">設定</h3>
@@ -2021,7 +2144,7 @@ function showParent(){
    開発者モード（おうちの人へ → 🛠）。記録のコピーで動き、終了すると元に戻る
    ========================================================= */
 function devEnter(){if(!DEV.on){DEV.snap=JSON.stringify(P);DEV.on=true}devMenu()}
-function devExit(){if(DEV.on){try{P=Object.assign(newProfile(),JSON.parse(DEV.snap))}catch(e){}P.sound=true;P.bgm=true;syncCourse()}DEV.on=false;DEV.skill=null;DEV.inv=DEV.one=DEV.shoot=false;B=null;shootStop();if(MG)MG.dead=true;showParent()}
+function devExit(){if(DEV.on){try{P=Object.assign(newProfile(),JSON.parse(DEV.snap))}catch(e){}P.sound=true;P.bgm=true;syncCourse()}DEV.on=false;DEV.skill=null;DEV.inv=DEV.one=DEV.shoot=DEV.kai=DEV.tsu=false;B=null;shootStop();if(MG)MG.dead=true;showParent()}
 function devBadge(){let b=$('#devBadge');if(DEV.on){if(!b){b=document.createElement('button');b.id='devBadge';b.textContent='🛠 DEV';b.onclick=()=>{SE.tap();B=null;shootStop();closeOverlay();devMenu()};$('#box').appendChild(b)}}else if(b)b.remove()}
 function devGo(fn,ms){return ()=>{SE.tap();closeOverlay();B=null;shootStop();if(MG)MG.dead=true;fn()}}
 function devBattle(ai,fi,then,ms){startArea(ai,fi);if(then)setTimeout(()=>{if(B)then()},ms||900)}
@@ -2034,7 +2157,7 @@ function devMenu(){
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">🛠 開発者モード</h2><span style="font-size:.85rem">記録は保存されません（終了で元に戻る）</span><button class="btn main small" data-a="exit">開発者モードを終わる</button></div>
     <div class="scroll">
     <h3>コース</h3><div class="row">${tb('c0','🌴 ジャングル',CUR===0)}${tb('c1','🌊 山・川・海',CUR===1)}</div>
-    <h3>設定</h3><div class="row">${tb('inv','無敵（ハートが減らない）',DEV.inv)}${tb('one','一撃（敵のHP1）',DEV.one)}${tb('fruit','くだもの＋10')}${tb('allclear','全エリアクリア状態')}${tb('alldex','図鑑を全部うめる')}${tb('fresh','はじめての状態')}</div>
+    <h3>設定</h3><div class="row">${tb('inv','無敵（ハートが減らない）',DEV.inv)}${tb('one','一撃（敵のHP1）',DEV.one)}${tb('kai','かいしん必ず（正解で火の鳥）',DEV.kai)}${tb('tsu','つうこん必ず（まちがいで敵の必殺）',DEV.tsu)}${tb('fruit','くだもの＋10')}${tb('allclear','全エリアクリア状態')}${tb('alldex','図鑑を全部うめる')}${tb('fresh','はじめての状態')}</div>
     <h3>画面</h3>
     <div class="grp"><b>タイトル・おうち</b>${tb('title','タイトル')}${tb('parent','おうちの方へ')}${tb('rename','名前の変更')}${tb('dex','ずかん')}</div>
     <div class="grp"><b>ストーリー（初回）</b>${[0,1,2,3,4,5,6].map(j=>tb('st'+j,j===2?'名前づけ':'P'+(j+1))).join('')}${tb('stre','見なおし（名前づけなし）')}</div>
@@ -2042,7 +2165,7 @@ function devMenu(){
     <div class="grp"><b>マップ</b>${tb('map','マップ')}${tb('mapopen','王者の山がひらいた')}${tb('ai','エリア情報')}</div>
     <div class="grp"><b>エンディング</b>${[0,1,2,3].map(j=>tb('en'+j,'P'+(j+1))).join('')}</div>
     <h3>結果・演出（せせらぎの川で）</h3>
-    <div class="grp"><b>バトル中</b>${tb('rx','まちがいの解説')}${tb('rd','げきは（なかま登録）')}${tb('rsp','ひっさつ')}${tb('rp','ひとやすみ')}${tb('rpow','バナナパワー')}</div>
+    <div class="grp"><b>バトル中</b>${tb('rx','まちがいの解説')}${tb('rd','げきは（なかま登録）')}${tb('rsp','ひっさつ（火の鳥）')}${tb('rkai','かいしん（火の鳥）')}${tb('rtsu','つうこん（敵の必殺）')}${tb('rp','ひとやすみ')}${tb('rpow','バナナパワー')}</div>
     <div class="grp"><b>おわり</b>${tb('rc','エリアクリア★3')}${tb('rc1','クリア★1＋レベルアップ')}${tb('rfin','最終ボスにかった')}${tb('rgo','ひきあげ（ゲームオーバー）')}</div>
     <h3>バトル（エリア・敵をえらぶ）</h3>${areaRows}
     <h3>問題タイプを固定してバトル　むずかしさ：${[1,2,3].map(t=>tb('t'+t,String(t),DEV.tier===t)).join('')}　${tb('shoot','シューティングで',DEV.shoot)}${tb('kclear','固定を解除',false)}</h3>
@@ -2056,6 +2179,8 @@ function devAct(a){
   if(a==='inv'){DEV.inv=!DEV.inv;return devMenu()}
   if(a==='c0'||a==='c1'){setCourse(+a[1]);return devMenu()}
   if(a==='one'){DEV.one=!DEV.one;return devMenu()}
+  if(a==='kai'){DEV.kai=!DEV.kai;return devMenu()}
+  if(a==='tsu'){DEV.tsu=!DEV.tsu;return devMenu()}
   if(a==='fruit'){P.fruit+=10;toast('くだもの '+P.fruit);return}
   if(a==='allclear'){for(let i=0;i<10;i++){P.cleared[i]=true;P.stars[i]=Math.max(1,P.stars[i])}P.finalOpenSeen=true;toast('全エリアクリア状態');return}
   if(a==='alldex'){ALL_ENEMIES.forEach(id=>P.dex[id]=P.dex[id]||1);toast('図鑑を全部うめた');return}
@@ -2080,7 +2205,9 @@ function devAct(a){
   if(a.startsWith('en'))return go(()=>showEnding(+a.slice(2)));
   if(a==='rx')return go(()=>devBattle(2,0,()=>{B.lock=true;shootStop();showExplain(B.q)}));
   if(a==='rd')return go(()=>devBattle(2,0,()=>{B.lock=true;defeat()}));
-  if(a==='rsp')return go(()=>devBattle(2,0,()=>{B.lock=true;special(3)}));
+  if(a==='rsp')return go(()=>devBattle(2,0,()=>{B.lock=true;phoenix(3,false)}));
+  if(a==='rkai')return go(()=>devBattle(2,0,()=>{B.lock=true;phoenix(3,true)}));
+  if(a==='rtsu')return go(()=>devBattle(2,0,()=>{B.lock=true;B.hp=Math.max(B.hp,3);foeSpecial(fxTheme(AREAS[B.ai]))}));
   if(a==='rp')return go(()=>devBattle(2,0,()=>pauseMenu()));
   if(a==='rpow')return go(()=>{P.fruit=Math.max(P.fruit,10);devBattle(2,0)});
   if(a==='rc')return go(()=>devBattle(2,0,()=>{B.lock=true;B.correct=12;B.miss=0;B.captured=B.foes.slice();areaClear()}));
